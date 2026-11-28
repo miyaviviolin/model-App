@@ -266,13 +266,15 @@
         var toggleBtn = r.is_out
           ? '<button type="button" class="btn btn-ret" onclick="toggleOut(' + r.id + ', false)">返却</button>'
           : '<button type="button" class="btn btn-out" onclick="toggleOut(' + r.id + ', true)">持出</button>';
-        return '<tr' + outCls + '>' +
-          '<td class="out-dim" style="color:#553c9a;">' + (r.chart_no || '-') + '</td>' +
-          '<td class="out-dim" style="text-align:left; padding-left:12px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
-          '<td class="out-dim">' + r.saved_date.replace(/-/g, "/") + '</td>' +
-          '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
-          '<td style="white-space:nowrap;">' + toggleBtn + ' <button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
-        '</tr>';
+             var stampHtml = r.is_out ? '<span class="out-stamp">持ち出し中</span>' : '';
+      return '<tr' + outCls + '>' +
+        '<td class="out-dim" style="color:#553c9a;">' + (r.chart_no || '-') + '</td>' +
+        '<td class="name-bridge" style="text-align:left; padding-left:12px;"><span class="out-dim">' + r.patient_name.replace(/</g,"&lt;") + '</span>' + stampHtml + '</td>' +
+        '<td class="out-dim">' + r.saved_date.replace(/-/g, "/") + '</td>' +
+        '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
+        '<td style="white-space:nowrap;">' + toggleBtn + ' <button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
+      '</tr>';
+
       }).join("");
     }
 
