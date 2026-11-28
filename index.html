@@ -29,28 +29,25 @@
     .btn:active { box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; }
     .btn-primary { background: #805ad5; color: #fff; }
     .btn-active { background: #6b46c1; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
-    .btn-del { background: #feb2b2; color: #4a3b3e; padding: 5px 10px; font-size: 12px; }
+    .btn-del { background: #feb2b2; color: #4a3b3e; padding: 3px 9px; font-size: 12px; }
     input[type="text"], input[type="date"] { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #3c344d; }
-    .dental-chart { display: flex; flex-direction: column; margin: 10px 0 14px; border-radius: 16px; padding: 10px; background: #e8e1f5; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; }
+    .dental-chart { display: flex; flex-direction: column; margin: 12px 0 16px; padding: 4px 0; }
     .arch-row { display: grid; grid-template-columns: 4fr 3fr 3fr 4fr; align-items: stretch; }
-    .arch-top { border-bottom: 3px solid #553c9a; padding-bottom: 6px; }
-    .arch-btm { padding-top: 6px; }
-    .seg-btn { background: #efeaf8; border: none; padding: 12px 4px; font-size: 15px; font-weight: bold; color: #5a5070; cursor: pointer; border-radius: 10px; margin: 2px; transition: all 0.15s; letter-spacing: 2px; }
-    .seg-mid-l { border-right: 3px solid #553c9a; border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; padding-right: 6px; }
-    .seg-mid-r { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0; padding-left: 6px; }
-    .seg-div-l { border-right: 2px dashed #a094b8; }
-    .seg-div-r { border-left: 2px dashed #a094b8; }
-    .seg-btn.selected { background: #d6bcfa; color: #322659; transform: translateY(-3px); box-shadow: 4px 6px 10px #b7a8d6, -3px -3px 8px #ffffff; border: 2px solid #805ad5; }
-      table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
-  th { font-size: 12px; color: #553c9a; padding: 4px; text-align: center; }
-  td { background: #efeaf8; padding: 5px 8px; text-align: center; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px #d2cbe0; height: 34px; }
-  td:first-child { border-radius: 10px 0 0 10px; }
-  td:last-child { border-radius: 0 10px 10px 0; }
-  .part-badge { display: inline-block; padding: 2px 12px; border-radius: 8px; font-size: 13px; }
-  .part-up { background: #d0ebff; color: #1864ab; }
-  .part-lo { background: #ffe3e3; color: #c92a2a; }
-  .part-both { background: #e9d8fd; color: #44337a; }
-
+    .arch-top { border-bottom: 3px solid #553c9a; }
+    .seg-btn { background: transparent; border: none; border-radius: 0; padding: 14px 4px; font-size: 16px; font-weight: bold; color: #5a5070; cursor: pointer; transition: all 0.15s; letter-spacing: 3px; }
+    .seg-mid-l { border-right: 3px solid #553c9a; }
+    .seg-div-l { border-right: 2px dashed #9b8eb5; }
+    .seg-div-r { border-left: 2px dashed #9b8eb5; }
+    .seg-btn.selected { background: #d6bcfa; color: #322659; border-radius: 10px; transform: translateY(-2px); box-shadow: 4px 5px 10px #c0b3d9, -3px -3px 8px #ffffff; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+    th { font-size: 12px; color: #553c9a; padding: 4px; text-align: center; }
+    td { background: #efeaf8; padding: 5px 8px; text-align: center; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px #d2cbe0; height: 34px; }
+    td:first-child { border-radius: 10px 0 0 10px; }
+    td:last-child { border-radius: 0 10px 10px 0; }
+    .part-badge { display: inline-block; padding: 2px 12px; border-radius: 8px; font-size: 13px; }
+    .part-up { background: #d0ebff; color: #1864ab; }
+    .part-lo { background: #ffe3e3; color: #c92a2a; }
+    .part-both { background: #e9d8fd; color: #44337a; }
   </style>
 </head>
 <body>
@@ -78,13 +75,13 @@
         <div class="arch-row arch-top">
           <button type="button" class="seg-btn seg-div-l" data-key="UR_P" onclick="toggleSeg(this)">7 6 5 4</button>
           <button type="button" class="seg-btn seg-mid-l" data-key="UR_A" onclick="toggleSeg(this)">3 2 1</button>
-          <button type="button" class="seg-btn seg-mid-r" data-key="UL_A" onclick="toggleSeg(this)">1 2 3</button>
+          <button type="button" class="seg-btn" data-key="UL_A" onclick="toggleSeg(this)">1 2 3</button>
           <button type="button" class="seg-btn seg-div-r" data-key="UL_P" onclick="toggleSeg(this)">4 5 6 7</button>
         </div>
-        <div class="arch-row arch-btm">
+        <div class="arch-row">
           <button type="button" class="seg-btn seg-div-l" data-key="LR_P" onclick="toggleSeg(this)">7 6 5 4</button>
           <button type="button" class="seg-btn seg-mid-l" data-key="LR_A" onclick="toggleSeg(this)">3 2 1</button>
-          <button type="button" class="seg-btn seg-mid-r" data-key="LL_A" onclick="toggleSeg(this)">1 2 3</button>
+          <button type="button" class="seg-btn" data-key="LL_A" onclick="toggleSeg(this)">1 2 3</button>
           <button type="button" class="seg-btn seg-div-r" data-key="LL_P" onclick="toggleSeg(this)">4 5 6 7</button>
         </div>
       </div>
@@ -123,7 +120,10 @@
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
     var records = [], sortMode = "kana", selectedKeys = [];
 
-    document.getElementById("p-date").value = new Date().toISOString().slice(0, 10);
+    (function(){
+      var d = new Date();
+      document.getElementById("p-date").value = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    })();
 
     function api(path, opt) {
       opt = opt || {};
@@ -187,22 +187,21 @@
       });
       var tbody = document.getElementById("list-tbody");
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="border-radius:12px; color:#7c7094; padding:20px;">該当する対合歯模型はありません</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="border-radius:10px; color:#7c7094; padding:18px;">該当する対合歯模型はありません</td></tr>';
         return;
       }
-    tbody.innerHTML = list.map(function(r) {
-      var hasUp = r.part_label.indexOf("上") !== -1;
-      var hasLo = r.part_label.indexOf("下") !== -1;
-      var pCls = (hasUp && hasLo) ? "part-both" : hasUp ? "part-up" : "part-lo";
-      return '<tr>' +
-        '<td style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
-        '<td>' + r.saved_date.replace(/-/g, "/") + '</td>' +
-        '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
-        '<td><button type="button" class="btn btn-del" style="padding:3px 9px;" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
-      '</tr>';
-    }).join("");
-
-
+      tbody.innerHTML = list.map(function(r) {
+        var hasUp = r.part_label.indexOf("上") !== -1;
+        var hasLo = r.part_label.indexOf("下") !== -1;
+        var pCls = (hasUp && hasLo) ? "part-both" : hasUp ? "part-up" : "part-lo";
+        return '<tr>' +
+          '<td style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
+          '<td>' + r.saved_date.replace(/-/g, "/") + '</td>' +
+          '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
+          '<td><button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
+        '</tr>';
+      }).join("");
+    }
     async function loadAll() {
       try {
         var res = await api("/models?select=*");
