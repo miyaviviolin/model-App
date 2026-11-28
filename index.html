@@ -141,9 +141,7 @@
       opt.headers = h;
       return fetch(SB_URL + path, opt);
     }
-
-
-        function convertArch(pR, aR, aL, pL, prefix) {
+    function convertArch(pR, aR, aL, pL, prefix) {
       if (pR && aR && aL && pL) return [prefix + "全顎"];
       if (pR && aR && aL) return [prefix + "右上", prefix + "前"];
       if (aR && aL && pL) return [prefix + "前", prefix + "左上"];
@@ -160,26 +158,34 @@
       return up.concat(lo).join("・");
     }
 
+    function isValidSelection(arr) {
+      if (arr.length <= 1) return true;
+      var hasUp = arr.some(function(x){ return x.indexOf("U") === 0; });
+      var hasLo = arr.some(function(x){ return x.indexOf("L") === 0; });
+      if (hasUp && hasLo) return "上顎と下顎は同時に選択できません。\n片顎ずつ登録してください。";
+
+      var hasR = arr.some(function(x){ return x.indexOf("R_") !== -1; });
+      var hasL = arr.some(function(x){ return x.indexOf("L_") !== -1; });
+      var hasRA = arr.some(function(x){ return x.indexOf("R_A") !== -1; });
+      var hasLA = arr.some(function(x){ return x.indexOf("L_A") !== -1; });
+      if (hasR && hasL && !(hasRA && hasLA)) {
+        return "正中をまたいで左右を選択する場合は、前歯部（3-1 と 1-3 の両方）を含めてください。";
+      }
+      return true;
+    }
+
     function toggleSeg(btn) {
       var k = btn.getAttribute("data-key");
       var idx = selectedKeys.indexOf(k);
-      if (idx !== -1) {
-        selectedKeys.splice(idx, 1);
-        btn.classList.remove("selected");
-      } else {
-        var next = selectedKeys.concat([k]);
-        var hasUp = next.some(function(x){ return x.indexOf("U") === 0; });
-        var hasLo = next.some(function(x){ return x.indexOf("L") === 0; });
-        if (hasUp && hasLo) return alert("上顎と下顎は同時に選択できません。\n片顎ずつ登録してください。");
+      var next = selectedKeys.slice();
+      if (idx !== -1) next.splice(idx, 1);
+      else next.push(k);
 
-        var hasR = next.some(function(x){ return x.indexOf("R_") !== -1; });
-        var hasL = next.some(function(x){ return x.indexOf("L_") !== -1; });
-        var hasAnt = next.some(function(x){ return x.indexOf("_A") !== -1; });
-        if (hasR && hasL && !hasAnt) return alert("前歯部（3-1・1-3）を含まない左右の同時選択はできません。");
+      var check = isValidSelection(next);
+      if (check !== true) return alert(check);
 
-        selectedKeys.push(k);
-        btn.classList.add("selected");
-      }
+      selectedKeys = next;
+      btn.classList.toggle("selected", idx === -1);
       var lbl = getConvertedLabel(selectedKeys);
       document.getElementById("preview-label").innerText = "選択中：" + (lbl || "なし");
     }
@@ -189,9 +195,6 @@
       document.querySelectorAll(".seg-btn").forEach(function(b){ b.classList.remove("selected"); });
       document.getElementById("preview-label").innerText = "選択中：なし";
     }
-
-
-    
     function setSort(mode) {
       sortMode = mode;
       document.getElementById("sort-kana").classList.toggle("btn-active", mode === "kana");
