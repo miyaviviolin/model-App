@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>対合歯模型リスト</title>
+  <link rel="apple-touch-icon" id="app-icon">
+  <script>
+    setTimeout(function(){
+      var c = document.createElement("canvas"); c.width = c.height = 512;
+      var x = c.getContext("2d");
+      var g = x.createLinearGradient(0, 0, 512, 512);
+      g.addColorStop(0, "#a18cd1"); g.addColorStop(1, "#6b46c1");
+      x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+      x.fillStyle = "#ffffff"; x.font = "900 185px sans-serif";
+      x.textAlign = "center"; x.textBaseline = "middle";
+      x.shadowColor = "rgba(50,10,110,0.35)"; x.shadowBlur = 18; x.shadowOffsetY = 8;
+      x.fillText("291", 256, 268);
+      document.getElementById("app-icon").href = c.toDataURL("image/png");
+    }, 500);
+  </script>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { margin: 0; padding: 14px; background: #efeaf8; color: #3c344d; display: flex; justify-content: center; min-height: 100vh; touch-action: manipulation; }
+    .box { width: 100%; max-width: 960px; background: #efeaf8; border-radius: 24px; padding: 20px; box-shadow: 10px 10px 20px #d2cbe0, -10px -10px 20px #ffffff; }
+    h1 { text-align: center; font-size: 21px; color: #553c9a; margin: 0 0 14px; }
+    .card { background: #efeaf8; border-radius: 18px; padding: 16px; margin-bottom: 16px; box-shadow: 5px 5px 10px #d2cbe0, -5px -5px 10px #ffffff; }
+    .btn { background: #efeaf8; border: none; border-radius: 12px; padding: 10px 16px; font-weight: bold; color: #3c344d; cursor: pointer; box-shadow: 3px 3px 6px #d2cbe0, -3px -3px 6px #ffffff; font-size: 13px; }
+    .btn:active { box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; }
+    .btn-primary { background: #805ad5; color: #fff; }
+    .btn-active { background: #6b46c1; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
+    .btn-del { background: #feb2b2; color: #4a3b3e; padding: 5px 10px; font-size: 12px; }
+    input[type="text"], input[type="date"] { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #3c344d; }
+    .dental-chart { display: flex; flex-direction: column; margin: 10px 0 14px; border-radius: 16px; padding: 10px; background: #e8e1f5; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; }
+    .arch-row { display: grid; grid-template-columns: 4fr 3fr 3fr 4fr; align-items: stretch; }
+    .arch-top { border-bottom: 3px solid #553c9a; padding-bottom: 6px; }
+    .arch-btm { padding-top: 6px; }
+    .seg-btn { background: #efeaf8; border: none; padding: 12px 4px; font-size: 15px; font-weight: bold; color: #5a5070; cursor: pointer; border-radius: 10px; margin: 2px; transition: all 0.15s; letter-spacing: 2px; }
+    .seg-mid-l { border-right: 3px solid #553c9a; border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; padding-right: 6px; }
+    .seg-mid-r { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0; padding-left: 6px; }
+    .seg-div-l { border-right: 2px dashed #a094b8; }
+    .seg-div-r { border-left: 2px dashed #a094b8; }
+    .seg-btn.selected { background: #d6bcfa; color: #322659; transform: translateY(-3px); box-shadow: 4px 6px 10px #b7a8d6, -3px -3px 8px #ffffff; border: 2px solid #805ad5; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 7px; }
+    th { font-size: 13px; color: #553c9a; padding: 6px; text-align: center; }
+    td { background: #efeaf8; padding: 10px 8px; text-align: center; font-size: 15px; font-weight: bold; box-shadow: 0 2px 5px #d2cbe0; }
+    td:first-child { border-radius: 12px 0 0 12px; }
+    td:last-child { border-radius: 0 12px 12px 0; }
+    .part-badge { display: inline-block; background: #e9d8fd; color: #44337a; padding: 4px 14px; border-radius: 10px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🦷 対合歯模型リスト</h1>
+
+    <div class="card">
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+        <div style="flex:2; min-width:200px;">
+          <label style="font-size:12px; font-weight:bold;">患者氏名（ひらがなのみ）</label>
+          <input type="text" id="p-name" placeholder="例：やまだ たろう" style="margin-top:4px;">
+        </div>
+        <div style="flex:1; min-width:160px;">
+          <label style="font-size:12px; font-weight:bold;">保存開始日</label>
+          <input type="date" id="p-date" style="margin-top:4px;">
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <label style="font-size:12px; font-weight:bold;">保存している対合歯の部位をタップ（複数選択可）</label>
+        <span id="preview-label" style="font-size:13px; font-weight:bold; color:#6b46c1;">選択中：なし</span>
+      </div>
+
+      <div class="dental-chart">
+        <div class="arch-row arch-top">
+          <button type="button" class="seg-btn seg-div-l" data-key="UR_P" onclick="toggleSeg(this)">7 6 5 4</button>
+          <button type="button" class="seg-btn seg-mid-l" data-key="UR_A" onclick="toggleSeg(this)">3 2 1</button>
+          <button type="button" class="seg-btn seg-mid-r" data-key="UL_A" onclick="toggleSeg(this)">1 2 3</button>
+          <button type="button" class="seg-btn seg-div-r" data-key="UL_P" onclick="toggleSeg(this)">4 5 6 7</button>
+        </div>
+        <div class="arch-row arch-btm">
+          <button type="button" class="seg-btn seg-div-l" data-key="LR_P" onclick="toggleSeg(this)">7 6 5 4</button>
+          <button type="button" class="seg-btn seg-mid-l" data-key="LR_A" onclick="toggleSeg(this)">3 2 1</button>
+          <button type="button" class="seg-btn seg-mid-r" data-key="LL_A" onclick="toggleSeg(this)">1 2 3</button>
+          <button type="button" class="seg-btn seg-div-r" data-key="LL_P" onclick="toggleSeg(this)">4 5 6 7</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn" onclick="clearChart()" style="flex:1;">選択リセット</button>
+        <button type="button" class="btn btn-primary" id="save-btn" style="flex:2; font-size:15px;">＋ リストに登録する</button>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-active" id="sort-kana" onclick="setSort('kana')">五十音順</button>
+        <button type="button" class="btn" id="sort-date-asc" onclick="setSort('date_asc')">保存日（古い順）</button>
+        <button type="button" class="btn" id="sort-date-desc" onclick="setSort('date_desc')">保存日（新しい順）</button>
+      </div>
+      <input type="text" id="search-box" placeholder="🔍 ひらがなで検索..." oninput="renderList()" style="width:210px; padding:8px 12px; font-size:13px;">
+    </div>
+
+    <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36%; text-align:left; padding-left:16px;">患者氏名</th>
+          <th style="width:26%;">保存開始日</th>
+          <th style="width:24%;">部位</th>
+          <th style="width:14%;">操作</th>
+        </tr>
+      </thead>
+      <tbody id="list-tbody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
+    var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
+    var records = [], sortMode = "kana", selectedKeys = [];
+
+    document.getElementById("p-date").value = new Date().toISOString().slice(0, 10);
+
+    function api(path, opt) {
+      opt = opt || {};
+      var h = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+      if (opt.headers) { for (var k in opt.headers) h[k] = opt.headers[k]; }
+      opt.headers = h;
+      return fetch(SB_URL + path, opt);
+    }
+    function convertArch(pR, aR, aL, pL, prefix) {
+      var res = [];
+      if (pR && aR && aL && pL) return [prefix + "全顎"];
+      if (pR && aR && aL) return [prefix + "右上", prefix + "前"];
+      if (aR && aL && pL) return [prefix + "前", prefix + "左上"];
+      if (aR && aL) {
+        res.push(prefix + "前");
+        if (pR) res.unshift(prefix + "右");
+        if (pL) res.push(prefix + "左");
+        return res;
+      }
+      if (pR || aR) res.push(prefix + "右");
+      if (pL || aL) res.push(prefix + "左");
+      return res;
+    }
+
+    function getConvertedLabel(keys) {
+      var has = function(k) { return keys.indexOf(k) !== -1; };
+      var up = convertArch(has("UR_P"), has("UR_A"), has("UL_A"), has("UL_P"), "上");
+      var lo = convertArch(has("LR_P"), has("LR_A"), has("LL_A"), has("LL_P"), "下");
+      return up.concat(lo).join("・");
+    }
+
+    function toggleSeg(btn) {
+      var k = btn.getAttribute("data-key");
+      var idx = selectedKeys.indexOf(k);
+      if (idx === -1) { selectedKeys.push(k); btn.classList.add("selected"); }
+      else { selectedKeys.splice(idx, 1); btn.classList.remove("selected"); }
+      var lbl = getConvertedLabel(selectedKeys);
+      document.getElementById("preview-label").innerText = "選択中：" + (lbl || "なし");
+    }
+
+    function clearChart() {
+      selectedKeys = [];
+      document.querySelectorAll(".seg-btn").forEach(function(b){ b.classList.remove("selected"); });
+      document.getElementById("preview-label").innerText = "選択中：なし";
+    }
+    function setSort(mode) {
+      sortMode = mode;
+      document.getElementById("sort-kana").classList.toggle("btn-active", mode === "kana");
+      document.getElementById("sort-date-asc").classList.toggle("btn-active", mode === "date_asc");
+      document.getElementById("sort-date-desc").classList.toggle("btn-active", mode === "date_desc");
+      renderList();
+    }
+
+    function renderList() {
+      var q = document.getElementById("search-box").value.trim();
+      var list = records.filter(function(r){ return !q || r.patient_name.indexOf(q) !== -1; });
+      list.sort(function(a, b) {
+        if (sortMode === "kana") return a.patient_name.localeCompare(b.patient_name, "ja");
+        if (sortMode === "date_asc") return a.saved_date.localeCompare(b.saved_date);
+        return b.saved_date.localeCompare(a.saved_date);
+      });
+      var tbody = document.getElementById("list-tbody");
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="border-radius:12px; color:#7c7094; padding:20px;">該当する対合歯模型はありません</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(function(r) {
+        return '<tr>' +
+          '<td style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
+          '<td>' + r.saved_date.replace(/-/g, "/") + '</td>' +
+          '<td><span class="part-badge">' + r.part_label + '</span></td>' +
+          '<td><button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    async function loadAll() {
+      try {
+        var res = await api("/models?select=*");
+        if (!res.ok) throw new Error(await res.text());
+        records = await res.json();
+        renderList();
+        document.getElementById("status").innerText = "";
+      } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
+    }
+    loadAll(); setInterval(loadAll, 5000);
+
+    document.getElementById("save-btn").onclick = async function() {
+      var name = document.getElementById("p-name").value.trim();
+      var dt = document.getElementById("p-date").value;
+      var label = getConvertedLabel(selectedKeys);
+      if (!name) return alert("患者氏名（ひらがな）を入力してください");
+      if (!/^[ぁ-んー\s　]+$/.test(name)) return alert("患者氏名は「ひらがな」のみで入力してください");
+      if (!dt) return alert("保存開始日を選択してください");
+      if (!label) return alert("歯式の部位を1つ以上タップして選択してください");
+      var res = await api("/models", { method: "POST", body: JSON.stringify({ patient_name: name, saved_date: dt, part_label: label, raw_parts: selectedKeys.join(",") }) });
+      if (!res.ok) return alert("登録エラー: " + await res.text());
+      document.getElementById("p-name").value = "";
+      clearChart();
+      await loadAll();
+    };
+
+    async function delModel(id) {
+      if (confirm("この対合歯模型を廃棄（リストから削除）しますか？")) {
+        await api("/models?id=eq." + id, { method: "DELETE" });
+        await loadAll();
+      }
+    }
+  </script>
+</body>
+</html>
