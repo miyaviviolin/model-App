@@ -25,7 +25,7 @@
     .box { width: 100%; max-width: 960px; background: #efeaf8; border-radius: 24px; padding: 20px; box-shadow: 10px 10px 20px #d2cbe0, -10px -10px 20px #ffffff; }
     h1 { text-align: center; font-size: 21px; color: #553c9a; margin: 0 0 14px; }
     .card { background: #efeaf8; border-radius: 18px; padding: 16px; margin-bottom: 16px; box-shadow: 5px 5px 10px #d2cbe0, -5px -5px 10px #ffffff; }
-    .btn { background: #efeaf8; border: none; border-radius: 12px; padding: 10px 16px; font-weight: bold; color: #3c344d; cursor: pointer; box-shadow: 3px 3px 6px #d2cbe0, -3px -3px 6px #ffffff; font-size: 13px; }
+    .btn { background: #efeaf8; border: none; border-radius: 12px; padding: 10px 14px; font-weight: bold; color: #3c344d; cursor: pointer; box-shadow: 3px 3px 6px #d2cbe0, -3px -3px 6px #ffffff; font-size: 13px; }
     .btn:active { box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; }
     .btn-primary { background: #805ad5; color: #fff; }
     .btn-active { background: #6b46c1; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
@@ -58,12 +58,16 @@
     <h1>🦷 対合歯模型リスト</h1>
 
     <div class="card">
-      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
-        <div style="flex:2; min-width:200px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <div style="flex:2; min-width:180px;">
           <label style="font-size:12px; font-weight:bold;">患者氏名（ひらがなのみ）</label>
           <input type="text" id="p-name" placeholder="例：やまだ たろう" style="margin-top:4px;">
         </div>
-        <div style="flex:1; min-width:160px;">
+        <div style="flex:1; min-width:120px;">
+          <label style="font-size:12px; font-weight:bold;">カルテ番号（4桁）</label>
+          <input type="text" id="p-chart" maxlength="4" inputmode="numeric" placeholder="例：1234" style="margin-top:4px;">
+        </div>
+        <div style="flex:1; min-width:150px;">
           <label style="font-size:12px; font-weight:bold;">保存開始日</label>
           <input type="date" id="p-date" style="margin-top:4px;">
         </div>
@@ -97,10 +101,11 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-active" id="sort-kana" onclick="setSort('kana')">五十音順</button>
+        <button type="button" class="btn" id="sort-chart" onclick="setSort('chart')">カルテ番号順</button>
         <button type="button" class="btn" id="sort-date-asc" onclick="setSort('date_asc')">保存日（古い順）</button>
         <button type="button" class="btn" id="sort-date-desc" onclick="setSort('date_desc')">保存日（新しい順）</button>
       </div>
-      <input type="text" id="search-box" placeholder="🔍 ひらがなで検索..." oninput="renderList()" style="width:210px; padding:8px 12px; font-size:13px;">
+      <input type="text" id="search-box" placeholder="🔍 氏名・カルテ番号検索..." oninput="renderList()" style="width:210px; padding:8px 12px; font-size:13px;">
     </div>
 
     <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
@@ -108,9 +113,10 @@
     <table>
       <thead>
         <tr>
-          <th style="width:34%; text-align:left; padding-left:16px;">患者氏名</th>
-          <th style="width:24%;">保存開始日</th>
-          <th style="width:22%;">部位</th>
+          <th style="width:14%;">カルテNo</th>
+          <th style="width:28%; text-align:left; padding-left:12px;">患者氏名</th>
+          <th style="width:20%;">保存開始日</th>
+          <th style="width:18%;">部位</th>
           <th style="width:20%;">操作</th>
         </tr>
       </thead>
@@ -175,6 +181,7 @@
     function setSort(mode) {
       sortMode = mode;
       document.getElementById("sort-kana").classList.toggle("btn-active", mode === "kana");
+      document.getElementById("sort-chart").classList.toggle("btn-active", mode === "chart");
       document.getElementById("sort-date-asc").classList.toggle("btn-active", mode === "date_asc");
       document.getElementById("sort-date-desc").classList.toggle("btn-active", mode === "date_desc");
       renderList();
@@ -182,15 +189,19 @@
 
     function renderList() {
       var q = document.getElementById("search-box").value.trim();
-      var list = records.filter(function(r){ return !q || r.patient_name.indexOf(q) !== -1; });
+      var list = records.filter(function(r){
+        if (!q) return true;
+        return r.patient_name.indexOf(q) !== -1 || (r.chart_no && r.chart_no.indexOf(q) !== -1);
+      });
       list.sort(function(a, b) {
         if (sortMode === "kana") return a.patient_name.localeCompare(b.patient_name, "ja");
+        if (sortMode === "chart") return (Number(a.chart_no) || 99999) - (Number(b.chart_no) || 99999);
         if (sortMode === "date_asc") return a.saved_date.localeCompare(b.saved_date);
         return b.saved_date.localeCompare(a.saved_date);
       });
       var tbody = document.getElementById("list-tbody");
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="border-radius:10px; color:#7c7094; padding:18px;">該当する対合歯模型はありません</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="border-radius:10px; color:#7c7094; padding:18px;">該当する対合歯模型はありません</td></tr>';
         return;
       }
       tbody.innerHTML = list.map(function(r) {
@@ -202,7 +213,8 @@
           ? '<button type="button" class="btn btn-ret" onclick="toggleOut(' + r.id + ', false)">返却</button>'
           : '<button type="button" class="btn btn-out" onclick="toggleOut(' + r.id + ', true)">持出</button>';
         return '<tr' + outCls + '>' +
-          '<td class="out-dim" style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
+          '<td class="out-dim" style="color:#553c9a;">' + (r.chart_no || '-') + '</td>' +
+          '<td class="out-dim" style="text-align:left; padding-left:12px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
           '<td class="out-dim">' + r.saved_date.replace(/-/g, "/") + '</td>' +
           '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
           '<td style="white-space:nowrap;">' + toggleBtn + ' <button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
@@ -222,15 +234,19 @@
 
     document.getElementById("save-btn").onclick = async function() {
       var name = document.getElementById("p-name").value.trim();
+      var rawChart = document.getElementById("p-chart").value.trim();
+      var chartNo = rawChart.replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); });
       var dt = document.getElementById("p-date").value;
       var label = getConvertedLabel(selectedKeys);
       if (!name) return alert("患者氏名（ひらがな）を入力してください");
       if (!/^[ぁ-んー\s　]+$/.test(name)) return alert("患者氏名は「ひらがな」のみで入力してください");
+      if (!chartNo || !/^\d{1,4}$/.test(chartNo)) return alert("カルテ番号は半角数字（1〜4桁）で入力してください");
       if (!dt) return alert("保存開始日を選択してください");
       if (!label) return alert("歯式の部位を1つ以上タップして選択してください");
-      var res = await api("/models", { method: "POST", body: JSON.stringify({ patient_name: name, saved_date: dt, part_label: label, raw_parts: selectedKeys.join(",") }) });
+      var res = await api("/models", { method: "POST", body: JSON.stringify({ patient_name: name, chart_no: chartNo, saved_date: dt, part_label: label, raw_parts: selectedKeys.join(",") }) });
       if (!res.ok) return alert("登録エラー: " + await res.text());
       document.getElementById("p-name").value = "";
+      document.getElementById("p-chart").value = "";
       clearChart();
       await loadAll();
     };
