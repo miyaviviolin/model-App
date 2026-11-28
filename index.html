@@ -41,12 +41,16 @@
     .seg-div-l { border-right: 2px dashed #a094b8; }
     .seg-div-r { border-left: 2px dashed #a094b8; }
     .seg-btn.selected { background: #d6bcfa; color: #322659; transform: translateY(-3px); box-shadow: 4px 6px 10px #b7a8d6, -3px -3px 8px #ffffff; border: 2px solid #805ad5; }
-    table { width: 100%; border-collapse: separate; border-spacing: 0 7px; }
-    th { font-size: 13px; color: #553c9a; padding: 6px; text-align: center; }
-    td { background: #efeaf8; padding: 10px 8px; text-align: center; font-size: 15px; font-weight: bold; box-shadow: 0 2px 5px #d2cbe0; }
-    td:first-child { border-radius: 12px 0 0 12px; }
-    td:last-child { border-radius: 0 12px 12px 0; }
-    .part-badge { display: inline-block; background: #e9d8fd; color: #44337a; padding: 4px 14px; border-radius: 10px; font-size: 15px; }
+      table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+  th { font-size: 12px; color: #553c9a; padding: 4px; text-align: center; }
+  td { background: #efeaf8; padding: 5px 8px; text-align: center; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px #d2cbe0; height: 34px; }
+  td:first-child { border-radius: 10px 0 0 10px; }
+  td:last-child { border-radius: 0 10px 10px 0; }
+  .part-badge { display: inline-block; padding: 2px 12px; border-radius: 8px; font-size: 13px; }
+  .part-up { background: #d0ebff; color: #1864ab; }
+  .part-lo { background: #ffe3e3; color: #c92a2a; }
+  .part-both { background: #e9d8fd; color: #44337a; }
+
   </style>
 </head>
 <body>
@@ -186,15 +190,18 @@
         tbody.innerHTML = '<tr><td colspan="4" style="border-radius:12px; color:#7c7094; padding:20px;">該当する対合歯模型はありません</td></tr>';
         return;
       }
-      tbody.innerHTML = list.map(function(r) {
-        return '<tr>' +
-          '<td style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
-          '<td>' + r.saved_date.replace(/-/g, "/") + '</td>' +
-          '<td><span class="part-badge">' + r.part_label + '</span></td>' +
-          '<td><button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
-        '</tr>';
-      }).join("");
-    }
+    tbody.innerHTML = list.map(function(r) {
+      var hasUp = r.part_label.indexOf("上") !== -1;
+      var hasLo = r.part_label.indexOf("下") !== -1;
+      var pCls = (hasUp && hasLo) ? "part-both" : hasUp ? "part-up" : "part-lo";
+      return '<tr>' +
+        '<td style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
+        '<td>' + r.saved_date.replace(/-/g, "/") + '</td>' +
+        '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
+        '<td><button type="button" class="btn btn-del" style="padding:3px 9px;" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
+      '</tr>';
+    }).join("");
+
 
     async function loadAll() {
       try {
