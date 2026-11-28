@@ -33,14 +33,17 @@
     .btn-out { background: #e2e8f0; color: #3c344d; padding: 3px 9px; font-size: 12px; }
     .btn-ret { background: #fbd38d; color: #744210; padding: 3px 9px; font-size: 12px; }
     input[type="text"], input[type="date"] { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #3c344d; }
-    .dental-chart { display: flex; flex-direction: column; margin: 12px 0 16px; padding: 4px 0; }
+    .step-row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .step-btn { flex: 1; padding: 12px 8px; font-size: 15px; border-radius: 12px; }
+    .step-btn.picked { background: #805ad5; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
+    .dental-chart { display: flex; flex-direction: column; margin: 8px 0 14px; padding: 4px 0; pointer-events: none; }
     .arch-row { display: grid; grid-template-columns: 4fr 3fr 3fr 4fr; align-items: stretch; }
     .arch-top { border-bottom: 3px solid #553c9a; }
-    .seg-btn { background: transparent; border: none; border-radius: 0; padding: 14px 4px; font-size: 16px; font-weight: bold; color: #5a5070; cursor: pointer; transition: all 0.15s; letter-spacing: 3px; }
+    .seg-box { text-align: center; padding: 12px 4px; font-size: 16px; font-weight: bold; color: #5a5070; transition: all 0.15s; letter-spacing: 3px; }
     .seg-mid-l { border-right: 3px solid #553c9a; }
     .seg-div-l { border-right: 2px dashed #9b8eb5; }
     .seg-div-r { border-left: 2px dashed #9b8eb5; }
-    .seg-btn.selected { background: #d6bcfa; color: #322659; border-radius: 10px; transform: translateY(-2px); box-shadow: 4px 5px 10px #c0b3d9, -3px -3px 8px #ffffff; }
+    .seg-box.selected { background: #d6bcfa; color: #322659; border-radius: 10px; transform: translateY(-2px); box-shadow: 4px 5px 10px #c0b3d9, -3px -3px 8px #ffffff; }
     table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
     th { font-size: 12px; color: #553c9a; padding: 4px; text-align: center; }
     td { background: #efeaf8; padding: 5px 8px; text-align: center; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px #d2cbe0; height: 34px; }
@@ -50,7 +53,6 @@
     .part-badge { display: inline-block; padding: 2px 12px; border-radius: 8px; font-size: 13px; }
     .part-up { background: #d0ebff; color: #1864ab; }
     .part-lo { background: #ffe3e3; color: #c92a2a; }
-    .part-both { background: #e9d8fd; color: #44337a; }
   </style>
 </head>
 <body>
@@ -58,7 +60,7 @@
     <h1>🦷 対合歯模型リスト</h1>
 
     <div class="card">
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
         <div style="flex:2; min-width:180px;">
           <label style="font-size:12px; font-weight:bold;">患者氏名（ひらがなのみ）</label>
           <input type="text" id="p-name" placeholder="例：やまだ たろう" style="margin-top:4px;">
@@ -73,28 +75,50 @@
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <label style="font-size:12px; font-weight:bold;">保存している対合歯の部位をタップ（複数選択可）</label>
-        <span id="preview-label" style="font-size:13px; font-weight:bold; color:#6b46c1;">選択中：なし</span>
+      <div style="font-size:12px; font-weight:bold; margin-bottom:6px;">① 範囲を選択してください</div>
+      <div class="step-row">
+        <button type="button" class="btn step-btn" id="btn-scope-full" onclick="selectScope('full')">全顎（右〜左まで全部）</button>
+        <button type="button" class="btn step-btn" id="btn-scope-part" onclick="selectScope('part')">片顎（右・前歯・左）</button>
+      </div>
+
+      <div id="step2-area" style="display:none;">
+        <div style="font-size:12px; font-weight:bold; margin-bottom:6px;">② 上顎・下顎を選択してください</div>
+        <div class="step-row">
+          <button type="button" class="btn step-btn" id="btn-arch-up" onclick="selectArch('U')">上顎</button>
+          <button type="button" class="btn step-btn" id="btn-arch-lo" onclick="selectArch('L')">下顎</button>
+        </div>
+      </div>
+
+      <div id="step3-area" style="display:none;">
+        <div style="font-size:12px; font-weight:bold; margin-bottom:6px;">③ 部位を選択してください</div>
+        <div class="step-row">
+          <button type="button" class="btn step-btn" id="btn-pos-r" onclick="selectPos('R')">右</button>
+          <button type="button" class="btn step-btn" id="btn-pos-a" onclick="selectPos('A')">前歯</button>
+          <button type="button" class="btn step-btn" id="btn-pos-l" onclick="selectPos('L')">左</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+        <span style="font-size:12px; font-weight:bold; color:#7c7094;">▼ 選択部位プレビュー</span>
+        <span id="preview-label" style="font-size:14px; font-weight:bold; color:#6b46c1;">選択中：なし</span>
       </div>
 
       <div class="dental-chart">
         <div class="arch-row arch-top">
-          <button type="button" class="seg-btn seg-div-l" data-key="UR_P" onclick="toggleSeg(this)">7 6 5 4</button>
-          <button type="button" class="seg-btn seg-mid-l" data-key="UR_A" onclick="toggleSeg(this)">3 2 1</button>
-          <button type="button" class="seg-btn" data-key="UL_A" onclick="toggleSeg(this)">1 2 3</button>
-          <button type="button" class="seg-btn seg-div-r" data-key="UL_P" onclick="toggleSeg(this)">4 5 6 7</button>
+          <div class="seg-box seg-div-l" id="seg-UR_P">7 6 5 4</div>
+          <div class="seg-box seg-mid-l" id="seg-UR_A">3 2 1</div>
+          <div class="seg-box" id="seg-UL_A">1 2 3</div>
+          <div class="seg-box seg-div-r" id="seg-UL_P">4 5 6 7</div>
         </div>
         <div class="arch-row">
-          <button type="button" class="seg-btn seg-div-l" data-key="LR_P" onclick="toggleSeg(this)">7 6 5 4</button>
-          <button type="button" class="seg-btn seg-mid-l" data-key="LR_A" onclick="toggleSeg(this)">3 2 1</button>
-          <button type="button" class="seg-btn" data-key="LL_A" onclick="toggleSeg(this)">1 2 3</button>
-          <button type="button" class="seg-btn seg-div-r" data-key="LL_P" onclick="toggleSeg(this)">4 5 6 7</button>
+          <div class="seg-box seg-div-l" id="seg-LR_P">7 6 5 4</div>
+          <div class="seg-box seg-mid-l" id="seg-LR_A">3 2 1</div>
+          <div class="seg-box" id="seg-LL_A">1 2 3</div>
+          <div class="seg-box seg-div-r" id="seg-LL_P">4 5 6 7</div>
         </div>
       </div>
 
       <div style="display:flex; gap:10px;">
-        <button type="button" class="btn" onclick="clearChart()" style="flex:1;">選択リセット</button>
+        <button type="button" class="btn" onclick="resetSelection()" style="flex:1;">選択リセット</button>
         <button type="button" class="btn btn-primary" id="save-btn" style="flex:2; font-size:15px;">＋ リストに登録する</button>
       </div>
     </div>
@@ -127,7 +151,7 @@
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
-    var records = [], sortMode = "kana", selectedKeys = [];
+    var records = [], sortMode = "kana", selScope = "", selArch = "", selPos = "";
 
     (function(){
       var d = new Date();
@@ -141,59 +165,61 @@
       opt.headers = h;
       return fetch(SB_URL + path, opt);
     }
-    function convertArch(pR, aR, aL, pL, prefix) {
-      if (pR && aR && aL && pL) return [prefix + "全顎"];
-      if (pR && aR && aL) return [prefix + "右上", prefix + "前"];
-      if (aR && aL && pL) return [prefix + "前", prefix + "左上"];
-      if (aR && aL) return [prefix + "前"];
-      if (pR || aR) return [prefix + "右"];
-      if (pL || aL) return [prefix + "左"];
-      return [];
+    function selectScope(sc) {
+      selScope = sc;
+      selArch = "";
+      selPos = "";
+      document.getElementById("step2-area").style.display = "block";
+      document.getElementById("step3-area").style.display = "none";
+      updateChartAndButtons();
     }
 
-    function getConvertedLabel(keys) {
-      var has = function(k) { return keys.indexOf(k) !== -1; };
-      var up = convertArch(has("UR_P"), has("UR_A"), has("UL_A"), has("UL_P"), "上");
-      var lo = convertArch(has("LR_P"), has("LR_A"), has("LL_A"), has("LL_P"), "下");
-      return up.concat(lo).join("・");
+    function selectArch(ar) {
+      selArch = ar;
+      selPos = "";
+      document.getElementById("step3-area").style.display = (selScope === "part") ? "block" : "none";
+      updateChartAndButtons();
     }
 
-    function isValidSelection(arr) {
-      if (arr.length <= 1) return true;
-      var hasUp = arr.some(function(x){ return x.indexOf("U") === 0; });
-      var hasLo = arr.some(function(x){ return x.indexOf("L") === 0; });
-      if (hasUp && hasLo) return "上顎と下顎は同時に選択できません。\n片顎ずつ登録してください。";
+    function selectPos(po) {
+      selPos = po;
+      updateChartAndButtons();
+    }
 
-      var hasR = arr.some(function(x){ return x.indexOf("R_") !== -1; });
-      var hasL = arr.some(function(x){ return x.indexOf("L_") !== -1; });
-      var hasRA = arr.some(function(x){ return x.indexOf("R_A") !== -1; });
-      var hasLA = arr.some(function(x){ return x.indexOf("L_A") !== -1; });
-      if (hasR && hasL && !(hasRA && hasLA)) {
-        return "正中をまたいで左右を選択する場合は、前歯部（3-1 と 1-3 の両方）を含めてください。";
+    function resetSelection() {
+      selScope = ""; selArch = ""; selPos = "";
+      document.getElementById("step2-area").style.display = "none";
+      document.getElementById("step3-area").style.display = "none";
+      updateChartAndButtons();
+    }
+
+    function getSelectionInfo() {
+      if (!selScope || !selArch) return { label: "", keys: [] };
+      var prefix = (selArch === "U") ? "上" : "下";
+      if (selScope === "full") {
+        return { label: prefix + "全顎", keys: [selArch + "R_P", selArch + "R_A", selArch + "L_A", selArch + "L_P"] };
       }
-      return true;
+      if (selPos === "R") return { label: prefix + "右", keys: [selArch + "R_P", selArch + "R_A"] };
+      if (selPos === "A") return { label: prefix + "前", keys: [selArch + "R_A", selArch + "L_A"] };
+      if (selPos === "L") return { label: prefix + "左", keys: [selArch + "L_A", selArch + "L_P"] };
+      return { label: "", keys: [] };
     }
 
-    function toggleSeg(btn) {
-      var k = btn.getAttribute("data-key");
-      var idx = selectedKeys.indexOf(k);
-      var next = selectedKeys.slice();
-      if (idx !== -1) next.splice(idx, 1);
-      else next.push(k);
+    function updateChartAndButtons() {
+      document.getElementById("btn-scope-full").classList.toggle("picked", selScope === "full");
+      document.getElementById("btn-scope-part").classList.toggle("picked", selScope === "part");
+      document.getElementById("btn-arch-up").classList.toggle("picked", selArch === "U");
+      document.getElementById("btn-arch-lo").classList.toggle("picked", selArch === "L");
+      document.getElementById("btn-pos-r").classList.toggle("picked", selPos === "R");
+      document.getElementById("btn-pos-a").classList.toggle("picked", selPos === "A");
+      document.getElementById("btn-pos-l").classList.toggle("picked", selPos === "L");
 
-      var check = isValidSelection(next);
-      if (check !== true) return alert(check);
-
-      selectedKeys = next;
-      btn.classList.toggle("selected", idx === -1);
-      var lbl = getConvertedLabel(selectedKeys);
-      document.getElementById("preview-label").innerText = "選択中：" + (lbl || "なし");
-    }
-
-    function clearChart() {
-      selectedKeys = [];
-      document.querySelectorAll(".seg-btn").forEach(function(b){ b.classList.remove("selected"); });
-      document.getElementById("preview-label").innerText = "選択中：なし";
+      var info = getSelectionInfo();
+      document.querySelectorAll(".seg-box").forEach(function(el){
+        var k = el.id.replace("seg-", "");
+        el.classList.toggle("selected", info.keys.indexOf(k) !== -1);
+      });
+      document.getElementById("preview-label").innerText = "選択中：" + (info.label || "なし");
     }
     function setSort(mode) {
       sortMode = mode;
@@ -222,9 +248,7 @@
         return;
       }
       tbody.innerHTML = list.map(function(r) {
-        var hasUp = r.part_label.indexOf("上") !== -1;
-        var hasLo = r.part_label.indexOf("下") !== -1;
-        var pCls = (hasUp && hasLo) ? "part-both" : hasUp ? "part-up" : "part-lo";
+        var pCls = r.part_label.indexOf("上") !== -1 ? "part-up" : "part-lo";
         var outCls = r.is_out ? ' class="is-out"' : '';
         var toggleBtn = r.is_out
           ? '<button type="button" class="btn btn-ret" onclick="toggleOut(' + r.id + ', false)">返却</button>'
@@ -238,6 +262,7 @@
         '</tr>';
       }).join("");
     }
+
     async function loadAll() {
       try {
         var res = await api("/models?select=*");
@@ -254,31 +279,22 @@
       var rawChart = document.getElementById("p-chart").value.trim();
       var chartNo = rawChart.replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); });
       var dt = document.getElementById("p-date").value;
-      var label = getConvertedLabel(selectedKeys);
+      var info = getSelectionInfo();
       if (!name) return alert("患者氏名（ひらがな）を入力してください");
       if (!/^[ぁ-んー\s　]+$/.test(name)) return alert("患者氏名は「ひらがな」のみで入力してください");
       if (!chartNo || !/^\d{1,4}$/.test(chartNo)) return alert("カルテ番号は半角数字（1〜4桁）で入力してください");
       if (!dt) return alert("保存開始日を選択してください");
-      if (!label) return alert("歯式の部位を1つ以上タップして選択してください");
-      var res = await api("/models", { method: "POST", body: JSON.stringify({ patient_name: name, chart_no: chartNo, saved_date: dt, part_label: label, raw_parts: selectedKeys.join(",") }) });
+      if (!info.label) return alert("①〜③のボタンから部位を選択してください");
+      var res = await api("/models", { method: "POST", body: JSON.stringify({ patient_name: name, chart_no: chartNo, saved_date: dt, part_label: info.label, raw_parts: info.keys.join(",") }) });
       if (!res.ok) return alert("登録エラー: " + await res.text());
       document.getElementById("p-name").value = "";
       document.getElementById("p-chart").value = "";
-      clearChart();
+      resetSelection();
       await loadAll();
     };
 
-    async function toggleOut(id, nextState) {
-      await api("/models?id=eq." + id, { method: "PATCH", body: JSON.stringify({ is_out: nextState }) });
-      await loadAll();
-    }
-
-    async function delModel(id) {
-      if (confirm("この対合歯模型を廃棄（リストから削除）しますか？")) {
-        await api("/models?id=eq." + id, { method: "DELETE" });
-        await loadAll();
-      }
-    }
+    async function toggleOut(id, nextState) { await api("/models?id=eq." + id, { method: "PATCH", body: JSON.stringify({ is_out: nextState }) }); await loadAll(); }
+    async function delModel(id) { if (confirm("この対合歯模型を廃棄（リストから削除）しますか？")) { await api("/models?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
   </script>
 </body>
 </html>
