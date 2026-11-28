@@ -22,24 +22,29 @@
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
     body { margin: 0; padding: 14px; background: #efeaf8; color: #3c344d; display: flex; justify-content: center; min-height: 100vh; touch-action: manipulation; }
-    .box { width: 100%; max-width: 960px; background: #efeaf8; border-radius: 24px; padding: 20px; box-shadow: 10px 10px 20px #d2cbe0, -10px -10px 20px #ffffff; }
-    h1 { text-align: center; font-size: 21px; color: #553c9a; margin: 0 0 14px; }
-    .card { background: #efeaf8; border-radius: 18px; padding: 16px; margin-bottom: 16px; box-shadow: 5px 5px 10px #d2cbe0, -5px -5px 10px #ffffff; }
-    .btn { background: #efeaf8; border: none; border-radius: 12px; padding: 10px 14px; font-weight: bold; color: #3c344d; cursor: pointer; box-shadow: 3px 3px 6px #d2cbe0, -3px -3px 6px #ffffff; font-size: 13px; }
+    .box { width: 100%; max-width: 980px; background: #efeaf8; border-radius: 24px; padding: 18px 20px; box-shadow: 10px 10px 20px #d2cbe0, -10px -10px 20px #ffffff; }
+    h1 { text-align: center; font-size: 21px; color: #553c9a; margin: 0 0 12px; }
+    .card { background: #efeaf8; border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 5px 5px 10px #d2cbe0, -5px -5px 10px #ffffff; }
+    .btn { background: #efeaf8; border: none; border-radius: 12px; padding: 9px 12px; font-weight: bold; color: #3c344d; cursor: pointer; box-shadow: 3px 3px 6px #d2cbe0, -3px -3px 6px #ffffff; font-size: 13px; }
     .btn:active { box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; }
     .btn-primary { background: #805ad5; color: #fff; }
     .btn-active { background: #6b46c1; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
     .btn-del { background: #feb2b2; color: #4a3b3e; padding: 3px 9px; font-size: 12px; }
     .btn-out { background: #e2e8f0; color: #3c344d; padding: 3px 9px; font-size: 12px; }
     .btn-ret { background: #fbd38d; color: #744210; padding: 3px 9px; font-size: 12px; }
-    input[type="text"], input[type="date"] { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #3c344d; }
-    .step-row { display: flex; gap: 10px; margin-bottom: 10px; }
-    .step-btn { flex: 1; padding: 12px 8px; font-size: 15px; border-radius: 12px; }
+    input[type="text"], input[type="date"] { width: 100%; padding: 10px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #3c344d; }
+    .steps-grid { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 12px; margin-bottom: 10px; }
+    @media (max-width: 640px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-col { padding: 8px 10px; border-radius: 14px; box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; transition: opacity 0.2s; }
+    .step-col.disabled { opacity: 0.35; pointer-events: none; }
+    .step-title { font-size: 11px; font-weight: bold; color: #553c9a; margin-bottom: 6px; text-align: center; }
+    .step-btns { display: flex; gap: 6px; }
+    .step-btn { flex: 1; padding: 10px 4px; font-size: 14px; border-radius: 10px; white-space: nowrap; }
     .step-btn.picked { background: #805ad5; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
-    .dental-chart { display: flex; flex-direction: column; margin: 8px 0 14px; padding: 4px 0; pointer-events: none; }
+    .dental-chart { display: flex; flex-direction: column; margin: 6px 0 12px; padding: 2px 0; pointer-events: none; }
     .arch-row { display: grid; grid-template-columns: 4fr 3fr 3fr 4fr; align-items: stretch; }
     .arch-top { border-bottom: 3px solid #553c9a; }
-    .seg-box { text-align: center; padding: 12px 4px; font-size: 16px; font-weight: bold; color: #5a5070; transition: all 0.15s; letter-spacing: 3px; }
+    .seg-box { text-align: center; padding: 10px 4px; font-size: 15px; font-weight: bold; color: #5a5070; transition: all 0.15s; letter-spacing: 3px; }
     .seg-mid-l { border-right: 3px solid #553c9a; }
     .seg-div-l { border-right: 2px dashed #9b8eb5; }
     .seg-div-r { border-left: 2px dashed #9b8eb5; }
@@ -60,7 +65,7 @@
     <h1>🦷 対合歯模型リスト</h1>
 
     <div class="card">
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
         <div style="flex:2; min-width:180px;">
           <label style="font-size:12px; font-weight:bold;">患者氏名（ひらがなのみ）</label>
           <input type="text" id="p-name" placeholder="例：やまだ たろう" style="margin-top:4px;">
@@ -75,29 +80,33 @@
         </div>
       </div>
 
-      <div style="font-size:12px; font-weight:bold; margin-bottom:6px;">① 範囲を選択してください</div>
-      <div class="step-row">
-        <button type="button" class="btn step-btn" id="btn-scope-full" onclick="selectScope('full')">全顎（右〜左まで全部）</button>
-        <button type="button" class="btn step-btn" id="btn-scope-part" onclick="selectScope('part')">片顎（右・前歯・左）</button>
-      </div>
+      <div class="steps-grid">
+        <div class="step-col" id="step1-area">
+          <div class="step-title">① 範囲</div>
+          <div class="step-btns">
+            <button type="button" class="btn step-btn" id="btn-scope-full" onclick="selectScope('full')">全顎</button>
+            <button type="button" class="btn step-btn" id="btn-scope-part" onclick="selectScope('part')">片顎</button>
+          </div>
+        </div>
 
-      <div id="step2-area" style="display:none;">
-        <div style="font-size:12px; font-weight:bold; margin-bottom:6px;">② 上顎・下顎を選択してください</div>
-        <div class="step-row">
-          <button type="button" class="btn step-btn" id="btn-arch-up" onclick="selectArch('U')">上顎</button>
-          <button type="button" class="btn step-btn" id="btn-arch-lo" onclick="selectArch('L')">下顎</button>
+        <div class="step-col disabled" id="step2-area">
+          <div class="step-title">② 上顎・下顎</div>
+          <div class="step-btns">
+            <button type="button" class="btn step-btn" id="btn-arch-up" onclick="selectArch('U')">上顎</button>
+            <button type="button" class="btn step-btn" id="btn-arch-lo" onclick="selectArch('L')">下顎</button>
+          </div>
+        </div>
+
+        <div class="step-col disabled" id="step3-area">
+          <div class="step-title">③ 部位（片顎時）</div>
+          <div class="step-btns">
+            <button type="button" class="btn step-btn" id="btn-pos-r" onclick="selectPos('R')">右</button>
+            <button type="button" class="btn step-btn" id="btn-pos-a" onclick="selectPos('A')">前歯</button>
+            <button type="button" class="btn step-btn" id="btn-pos-l" onclick="selectPos('L')">左</button>
+          </div>
         </div>
       </div>
-
-      <div id="step3-area" style="display:none;">
-        <div style="font-size:12px; font-weight:bold; margin-bottom:6px;">③ 部位を選択してください</div>
-        <div class="step-row">
-          <button type="button" class="btn step-btn" id="btn-pos-r" onclick="selectPos('R')">右</button>
-          <button type="button" class="btn step-btn" id="btn-pos-a" onclick="selectPos('A')">前歯</button>
-          <button type="button" class="btn step-btn" id="btn-pos-l" onclick="selectPos('L')">左</button>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
         <span style="font-size:12px; font-weight:bold; color:#7c7094;">▼ 選択部位プレビュー</span>
         <span id="preview-label" style="font-size:14px; font-weight:bold; color:#6b46c1;">選択中：なし</span>
       </div>
@@ -169,15 +178,16 @@
       selScope = sc;
       selArch = "";
       selPos = "";
-      document.getElementById("step2-area").style.display = "block";
-      document.getElementById("step3-area").style.display = "none";
+      document.getElementById("step2-area").classList.remove("disabled");
+      document.getElementById("step3-area").classList.add("disabled");
       updateChartAndButtons();
     }
 
     function selectArch(ar) {
       selArch = ar;
       selPos = "";
-      document.getElementById("step3-area").style.display = (selScope === "part") ? "block" : "none";
+      if (selScope === "part") document.getElementById("step3-area").classList.remove("disabled");
+      else document.getElementById("step3-area").classList.add("disabled");
       updateChartAndButtons();
     }
 
@@ -188,8 +198,8 @@
 
     function resetSelection() {
       selScope = ""; selArch = ""; selPos = "";
-      document.getElementById("step2-area").style.display = "none";
-      document.getElementById("step3-area").style.display = "none";
+      document.getElementById("step2-area").classList.add("disabled");
+      document.getElementById("step3-area").classList.add("disabled");
       updateChartAndButtons();
     }
 
