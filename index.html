@@ -30,6 +30,8 @@
     .btn-primary { background: #805ad5; color: #fff; }
     .btn-active { background: #6b46c1; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
     .btn-del { background: #feb2b2; color: #4a3b3e; padding: 3px 9px; font-size: 12px; }
+    .btn-out { background: #e2e8f0; color: #3c344d; padding: 3px 9px; font-size: 12px; }
+    .btn-ret { background: #fbd38d; color: #744210; padding: 3px 9px; font-size: 12px; }
     input[type="text"], input[type="date"] { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #3c344d; }
     .dental-chart { display: flex; flex-direction: column; margin: 12px 0 16px; padding: 4px 0; }
     .arch-row { display: grid; grid-template-columns: 4fr 3fr 3fr 4fr; align-items: stretch; }
@@ -44,6 +46,7 @@
     td { background: #efeaf8; padding: 5px 8px; text-align: center; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px #d2cbe0; height: 34px; }
     td:first-child { border-radius: 10px 0 0 10px; }
     td:last-child { border-radius: 0 10px 10px 0; }
+    tr.is-out td.out-dim { color: #a09ab0; opacity: 0.55; }
     .part-badge { display: inline-block; padding: 2px 12px; border-radius: 8px; font-size: 13px; }
     .part-up { background: #d0ebff; color: #1864ab; }
     .part-lo { background: #ffe3e3; color: #c92a2a; }
@@ -105,10 +108,10 @@
     <table>
       <thead>
         <tr>
-          <th style="width:36%; text-align:left; padding-left:16px;">患者氏名</th>
-          <th style="width:26%;">保存開始日</th>
-          <th style="width:24%;">部位</th>
-          <th style="width:14%;">操作</th>
+          <th style="width:34%; text-align:left; padding-left:16px;">患者氏名</th>
+          <th style="width:24%;">保存開始日</th>
+          <th style="width:22%;">部位</th>
+          <th style="width:20%;">操作</th>
         </tr>
       </thead>
       <tbody id="list-tbody"></tbody>
@@ -194,11 +197,15 @@
         var hasUp = r.part_label.indexOf("上") !== -1;
         var hasLo = r.part_label.indexOf("下") !== -1;
         var pCls = (hasUp && hasLo) ? "part-both" : hasUp ? "part-up" : "part-lo";
-        return '<tr>' +
-          '<td style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
-          '<td>' + r.saved_date.replace(/-/g, "/") + '</td>' +
+        var outCls = r.is_out ? ' class="is-out"' : '';
+        var toggleBtn = r.is_out
+          ? '<button type="button" class="btn btn-ret" onclick="toggleOut(' + r.id + ', false)">返却</button>'
+          : '<button type="button" class="btn btn-out" onclick="toggleOut(' + r.id + ', true)">持出</button>';
+        return '<tr' + outCls + '>' +
+          '<td class="out-dim" style="text-align:left; padding-left:16px;">' + r.patient_name.replace(/</g,"&lt;") + '</td>' +
+          '<td class="out-dim">' + r.saved_date.replace(/-/g, "/") + '</td>' +
           '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
-          '<td><button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
+          '<td style="white-space:nowrap;">' + toggleBtn + ' <button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
         '</tr>';
       }).join("");
     }
@@ -227,6 +234,11 @@
       clearChart();
       await loadAll();
     };
+
+    async function toggleOut(id, nextState) {
+      await api("/models?id=eq." + id, { method: "PATCH", body: JSON.stringify({ is_out: nextState }) });
+      await loadAll();
+    }
 
     async function delModel(id) {
       if (confirm("この対合歯模型を廃棄（リストから削除）しますか？")) {
