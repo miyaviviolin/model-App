@@ -22,8 +22,8 @@
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
     body { margin: 0; padding: 14px; background: #efeaf8; color: #3c344d; display: flex; justify-content: center; min-height: 100vh; touch-action: manipulation; }
-    .box { width: 100%; max-width: 980px; background: #efeaf8; border-radius: 24px; padding: 18px 20px; box-shadow: 10px 10px 20px #d2cbe0, -10px -10px 20px #ffffff; }
-    h1 { text-align: center; font-size: 21px; color: #553c9a; margin: 0 0 12px; }
+    .box { width: 100%; max-width: 980px; background: #efeaf8; border-radius: 24px; padding: 16px 20px; box-shadow: 10px 10px 20px #d2cbe0, -10px -10px 20px #ffffff; }
+    h1 { text-align: center; font-size: 20px; color: #553c9a; margin: 0 0 10px; }
     .card { background: #efeaf8; border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 5px 5px 10px #d2cbe0, -5px -5px 10px #ffffff; }
     .btn { background: #efeaf8; border: none; border-radius: 12px; padding: 9px 12px; font-weight: bold; color: #3c344d; cursor: pointer; box-shadow: 3px 3px 6px #d2cbe0, -3px -3px 6px #ffffff; font-size: 13px; }
     .btn:active { box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; }
@@ -33,23 +33,25 @@
     .btn-del { background: #feb2b2; color: #4a3b3e; padding: 3px 9px; font-size: 12px; }
     .btn-out { background: #e2e8f0; color: #3c344d; padding: 3px 9px; font-size: 12px; }
     .btn-ret { background: #fbd38d; color: #744210; padding: 3px 9px; font-size: 12px; }
-    input[type="text"], input[type="date"] { width: 100%; padding: 10px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #3c344d; }
-    .steps-grid { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 12px; margin-bottom: 10px; }
-    @media (max-width: 640px) { .steps-grid { grid-template-columns: 1fr; } }
-    .step-col { padding: 8px 10px; border-radius: 14px; box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; transition: opacity 0.2s; }
-    .step-col.disabled { opacity: 0.35; pointer-events: none; }
-    .step-title { font-size: 11px; font-weight: bold; color: #553c9a; margin-bottom: 6px; text-align: center; }
-    .step-btns { display: flex; gap: 6px; }
-    .step-btn { flex: 1; padding: 10px 4px; font-size: 14px; border-radius: 10px; white-space: nowrap; }
+    input[type="text"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 14px; color: #3c344d; }
+    .select-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; margin-bottom: 12px; }
+    @media (max-width: 640px) { .select-split { grid-template-columns: 1fr; } }
+    .steps-stack { display: flex; flex-direction: column; gap: 7px; }
+    .step-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; transition: opacity 0.2s; }
+    .step-row.disabled { opacity: 0.35; pointer-events: none; }
+    .step-lbl { font-size: 11px; font-weight: bold; color: #553c9a; width: 78px; white-space: nowrap; }
+    .step-btns { display: flex; gap: 6px; flex: 1; }
+    .step-btn { flex: 1; padding: 7px 4px; font-size: 13px; border-radius: 9px; white-space: nowrap; }
     .step-btn.picked { background: #805ad5; color: #fff; box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2); }
-    .dental-chart { display: flex; flex-direction: column; margin: 6px 0 12px; padding: 2px 0; pointer-events: none; }
+    .chart-panel { display: flex; flex-direction: column; justify-content: center; padding: 10px 12px; border-radius: 14px; box-shadow: inset 2px 2px 5px #d2cbe0, inset -2px -2px 5px #ffffff; }
+    .dental-chart { display: flex; flex-direction: column; margin-top: 6px; pointer-events: none; }
     .arch-row { display: grid; grid-template-columns: 4fr 3fr 3fr 4fr; align-items: stretch; }
-    .arch-top { border-bottom: 3px solid #553c9a; }
-    .seg-box { text-align: center; padding: 10px 4px; font-size: 15px; font-weight: bold; color: #5a5070; transition: all 0.15s; letter-spacing: 3px; }
-    .seg-mid-l { border-right: 3px solid #553c9a; }
-    .seg-div-l { border-right: 2px dashed #9b8eb5; }
-    .seg-div-r { border-left: 2px dashed #9b8eb5; }
-    .seg-box.selected { background: #d6bcfa; color: #322659; border-radius: 10px; transform: translateY(-2px); box-shadow: 4px 5px 10px #c0b3d9, -3px -3px 8px #ffffff; }
+    .arch-top { border-bottom: 2px solid #553c9a; }
+    .seg-box { text-align: center; padding: 7px 2px; font-size: 12px; font-weight: bold; color: #5a5070; transition: all 0.15s; letter-spacing: 1px; }
+    .seg-mid-l { border-right: 2px solid #553c9a; }
+    .seg-div-l { border-right: 1px dashed #9b8eb5; }
+    .seg-div-r { border-left: 1px dashed #9b8eb5; }
+    .seg-box.selected { background: #d6bcfa; color: #322659; border-radius: 8px; box-shadow: 2px 3px 6px #c0b3d9, -2px -2px 5px #ffffff; }
     table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
     th { font-size: 12px; color: #553c9a; padding: 4px; text-align: center; }
     td { background: #efeaf8; padding: 5px 8px; text-align: center; font-size: 14px; font-weight: bold; box-shadow: 0 2px 4px #d2cbe0; height: 34px; }
@@ -71,61 +73,64 @@
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
         <div style="flex:2; min-width:180px;">
           <label style="font-size:12px; font-weight:bold;">患者氏名（ひらがなのみ）</label>
-          <input type="text" id="p-name" oninput="checkReady()" placeholder="例：やまだ たろう" style="margin-top:4px;">
+          <input type="text" id="p-name" oninput="checkReady()" placeholder="例：やまだ たろう" style="margin-top:3px;">
         </div>
         <div style="flex:1; min-width:120px;">
           <label style="font-size:12px; font-weight:bold;">カルテ番号（4桁）</label>
-          <input type="text" id="p-chart" maxlength="4" inputmode="numeric" oninput="checkReady()" placeholder="例：1234" style="margin-top:4px;">
+          <input type="text" id="p-chart" maxlength="4" inputmode="numeric" oninput="checkReady()" placeholder="例：1234" style="margin-top:3px;">
         </div>
         <div style="flex:1; min-width:150px;">
           <label style="font-size:12px; font-weight:bold;">保存開始日</label>
-          <input type="date" id="p-date" oninput="checkReady()" style="margin-top:4px;">
+          <input type="date" id="p-date" oninput="checkReady()" style="margin-top:3px;">
         </div>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-col" id="step1-area">
-          <div class="step-title">① 範囲</div>
-          <div class="step-btns">
-            <button type="button" class="btn step-btn" id="btn-scope-full" onclick="selectScope('full')">全顎</button>
-            <button type="button" class="btn step-btn" id="btn-scope-part" onclick="selectScope('part')">片顎</button>
+      <div class="select-split">
+        <div class="steps-stack">
+          <div class="step-row" id="step1-area">
+            <span class="step-lbl">① 範囲</span>
+            <div class="step-btns">
+              <button type="button" class="btn step-btn" id="btn-scope-full" onclick="selectScope('full')">全顎</button>
+              <button type="button" class="btn step-btn" id="btn-scope-part" onclick="selectScope('part')">片顎</button>
+            </div>
+          </div>
+
+          <div class="step-row disabled" id="step2-area">
+            <span class="step-lbl">② 上顎・下顎</span>
+            <div class="step-btns">
+              <button type="button" class="btn step-btn" id="btn-arch-up" onclick="selectArch('U')">上顎</button>
+              <button type="button" class="btn step-btn" id="btn-arch-lo" onclick="selectArch('L')">下顎</button>
+            </div>
+          </div>
+
+          <div class="step-row disabled" id="step3-area">
+            <span class="step-lbl">③ 部位（片顎）</span>
+            <div class="step-btns">
+              <button type="button" class="btn step-btn" id="btn-pos-r" onclick="selectPos('R')">右</button>
+              <button type="button" class="btn step-btn" id="btn-pos-a" onclick="selectPos('A')">前歯</button>
+              <button type="button" class="btn step-btn" id="btn-pos-l" onclick="selectPos('L')">左</button>
+            </div>
           </div>
         </div>
-
-        <div class="step-col disabled" id="step2-area">
-          <div class="step-title">② 上顎・下顎</div>
-          <div class="step-btns">
-            <button type="button" class="btn step-btn" id="btn-arch-up" onclick="selectArch('U')">上顎</button>
-            <button type="button" class="btn step-btn" id="btn-arch-lo" onclick="selectArch('L')">下顎</button>
+        <div class="chart-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11px; font-weight:bold; color:#7c7094;">▼ 選択部位確認</span>
+            <span id="preview-label" style="font-size:13px; font-weight:bold; color:#6b46c1;">選択中：なし</span>
           </div>
-        </div>
-
-        <div class="step-col disabled" id="step3-area">
-          <div class="step-title">③ 部位（片顎時）</div>
-          <div class="step-btns">
-            <button type="button" class="btn step-btn" id="btn-pos-r" onclick="selectPos('R')">右</button>
-            <button type="button" class="btn step-btn" id="btn-pos-a" onclick="selectPos('A')">前歯</button>
-            <button type="button" class="btn step-btn" id="btn-pos-l" onclick="selectPos('L')">左</button>
+          <div class="dental-chart">
+            <div class="arch-row arch-top">
+              <div class="seg-box seg-div-l" id="seg-UR_P">7 6 5 4</div>
+              <div class="seg-box seg-mid-l" id="seg-UR_A">3 2 1</div>
+              <div class="seg-box" id="seg-UL_A">1 2 3</div>
+              <div class="seg-box seg-div-r" id="seg-UL_P">4 5 6 7</div>
+            </div>
+            <div class="arch-row">
+              <div class="seg-box seg-div-l" id="seg-LR_P">7 6 5 4</div>
+              <div class="seg-box seg-mid-l" id="seg-LR_A">3 2 1</div>
+              <div class="seg-box" id="seg-LL_A">1 2 3</div>
+              <div class="seg-box seg-div-r" id="seg-LL_P">4 5 6 7</div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-        <span style="font-size:12px; font-weight:bold; color:#7c7094;">▼ 選択部位プレビュー</span>
-        <span id="preview-label" style="font-size:14px; font-weight:bold; color:#6b46c1;">選択中：なし</span>
-      </div>
-
-      <div class="dental-chart">
-        <div class="arch-row arch-top">
-          <div class="seg-box seg-div-l" id="seg-UR_P">7 6 5 4</div>
-          <div class="seg-box seg-mid-l" id="seg-UR_A">3 2 1</div>
-          <div class="seg-box" id="seg-UL_A">1 2 3</div>
-          <div class="seg-box seg-div-r" id="seg-UL_P">4 5 6 7</div>
-        </div>
-        <div class="arch-row">
-          <div class="seg-box seg-div-l" id="seg-LR_P">7 6 5 4</div>
-          <div class="seg-box seg-mid-l" id="seg-LR_A">3 2 1</div>
-          <div class="seg-box" id="seg-LL_A">1 2 3</div>
-          <div class="seg-box seg-div-r" id="seg-LL_P">4 5 6 7</div>
         </div>
       </div>
 
