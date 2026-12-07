@@ -1,3 +1,4 @@
+<!-- ここから m-1 -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -34,6 +35,8 @@
     .btn-out { background: #e2e8f0; color: #3c344d; padding: 3px 9px; font-size: 12px; }
     .btn-ret { background: #fbd38d; color: #744210; padding: 3px 9px; font-size: 12px; }
     input[type="text"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 14px; color: #3c344d; }
+    
+    /* ここから m-2 */
     .select-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; margin-bottom: 10px; }
     @media (max-width: 640px) { .select-split { grid-template-columns: 1fr; } }
     .steps-stack { display: flex; flex-direction: column; gap: 7px; }
@@ -66,19 +69,21 @@
     .part-lo { background: #ffe3e3; color: #c92a2a; }
   </style>
 </head>
+
+  <!-- ここから m-3 -->
 <body>
   <div class="box">
     <h1>🦷 対合歯模型リスト</h1>
 
     <div class="card">
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-        <div style="flex:2; min-width:180px;">
-          <label style="font-size:12px; font-weight:bold;">患者氏名（ひらがなのみ）</label>
-          <input type="text" id="p-name" oninput="checkReady()" placeholder="例：やまだ たろう" style="margin-top:3px;">
-        </div>
         <div style="flex:1; min-width:120px;">
-          <label style="font-size:12px; font-weight:bold;">カルテ番号（4桁）</label>
-          <input type="text" id="p-chart" maxlength="4" inputmode="numeric" oninput="checkReady()" placeholder="例：1234" style="margin-top:3px;">
+          <label style="font-size:12px; font-weight:bold;">ID（英数4桁）</label>
+          <input type="text" id="p-chart" maxlength="4" autocapitalize="off" oninput="onChartInput(this)" placeholder="例：1234" style="margin-top:3px;">
+        </div>
+        <div style="flex:2; min-width:180px;">
+          <label style="font-size:12px; font-weight:bold;">患者氏名（ID入力で自動表示・漢字OK）</label>
+          <input type="text" id="p-name" oninput="checkReady()" placeholder="ID入力で自動呼出 / 手入力も可" style="margin-top:3px;">
         </div>
         <div style="flex:1; min-width:150px;">
           <label style="font-size:12px; font-weight:bold;">保存開始日</label>
@@ -113,6 +118,8 @@
             </div>
           </div>
         </div>
+
+                <!-- ここから m-4 -->
         <div class="chart-panel">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:11px; font-weight:bold; color:#7c7094;">▼ 選択部位確認</span>
@@ -140,6 +147,7 @@
         <button type="button" class="btn btn-primary" id="save-btn" disabled style="flex:2; font-size:15px;">＋ リストに登録する</button>
       </div>
     </div>
+
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-active" id="sort-kana" onclick="setSort('kana')">五十音順</button>
@@ -147,7 +155,7 @@
         <button type="button" class="btn" id="sort-date-asc" onclick="setSort('date_asc')">保存日（古い順）</button>
         <button type="button" class="btn" id="sort-date-desc" onclick="setSort('date_desc')">保存日（新しい順）</button>
       </div>
-      <input type="text" id="search-box" placeholder="🔍 氏名・カルテ番号検索..." oninput="renderList()" style="width:210px; padding:8px 12px; font-size:13px;">
+      <input type="text" id="search-box" placeholder="🔍 氏名・ID検索..." oninput="renderList()" style="width:210px; padding:8px 12px; font-size:13px;">
     </div>
 
     <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
@@ -156,7 +164,7 @@
       <table>
         <thead>
           <tr>
-            <th style="width:14%;">カルテNo</th>
+            <th style="width:14%;">ID</th>
             <th style="width:28%; text-align:left; padding-left:12px;">患者氏名</th>
             <th style="width:20%;">保存開始日</th>
             <th style="width:18%;">部位</th>
@@ -168,10 +176,12 @@
     </div>
   </div>
 
+  <!-- ここから m-5 -->
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
     var records = [], sortMode = "kana", selScope = "", selArch = "", selPos = "";
+    var chartLookupTimer = null;
 
     (function(){
       var d = new Date();
@@ -185,6 +195,39 @@
       opt.headers = h;
       return fetch(SB_URL + path, opt);
     }
+
+    async function lookupPatientByChart(chartNo) {
+      if (!chartNo || !/^\d+$/.test(chartNo)) return;
+      var nameEl = document.getElementById("p-name");
+      var localHit = records.find(function(r){ return r.chart_no === chartNo && r.patient_name; });
+      if (localHit) {
+        nameEl.value = localHit.patient_name;
+        checkReady();
+        return;
+      }
+      var res = await api("/appointments?chart_no=eq." + encodeURIComponent(chartNo) + "&order=id.desc&limit=1");
+      if (res.ok) {
+        var rows = await res.json();
+        if (rows.length && rows[0].patient_name) {
+          if (document.getElementById("p-chart").value.trim() === chartNo) {
+            nameEl.value = rows[0].patient_name;
+            checkReady();
+          }
+        }
+      }
+    }
+
+    function onChartInput(el) {
+      var v = el.value.replace(/[０-９Ａ-Ｚａ-ｚ]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); }).replace(/[^0-9a-zA-Z]/g, "");
+      el.value = v;
+      checkReady();
+      clearTimeout(chartLookupTimer);
+      if (v.length >= 1 && /^\d+$/.test(v)) {
+        chartLookupTimer = setTimeout(function(){ lookupPatientByChart(v); }, 250);
+      }
+    }
+
+        // ここから m-6
     function selectScope(sc) {
       selScope = sc; selArch = ""; selPos = "";
       document.getElementById("step2-area").classList.remove("disabled");
@@ -220,11 +263,10 @@
 
     function checkReady() {
       var name = document.getElementById("p-name").value.trim();
-      var rawChart = document.getElementById("p-chart").value.trim();
-      var chartNo = rawChart.replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); });
+      var chartNo = document.getElementById("p-chart").value.trim();
       var dt = document.getElementById("p-date").value;
       var info = getSelectionInfo();
-      var ok = /^[ぁ-んー\s　]+$/.test(name) && /^\d{1,4}$/.test(chartNo) && Boolean(dt) && Boolean(info.label);
+      var ok = Boolean(name) && /^[0-9a-zA-Z]{1,4}$/.test(chartNo) && Boolean(dt) && Boolean(info.label);
       document.getElementById("save-btn").disabled = !ok;
     }
 
@@ -244,6 +286,8 @@
       document.getElementById("preview-label").innerText = "選択中：" + (info.label || "なし");
       checkReady();
     }
+
+        // ここから m-7
     function setSort(mode) {
       sortMode = mode;
       document.getElementById("sort-kana").classList.toggle("btn-active", mode === "kana");
@@ -300,8 +344,7 @@
 
     document.getElementById("save-btn").onclick = async function() {
       var name = document.getElementById("p-name").value.trim();
-      var rawChart = document.getElementById("p-chart").value.trim();
-      var chartNo = rawChart.replace(/[０-９]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); });
+      var chartNo = document.getElementById("p-chart").value.trim();
       var dt = document.getElementById("p-date").value;
       var info = getSelectionInfo();
       var res = await api("/models", { method: "POST", body: JSON.stringify({ patient_name: name, chart_no: chartNo, saved_date: dt, part_label: info.label, raw_parts: info.keys.join(",") }) });
