@@ -34,7 +34,10 @@
     .btn-del { background: #feb2b2; color: #4a3b3e; padding: 3px 9px; font-size: 12px; }
     .btn-out { background: #e2e8f0; color: #3c344d; padding: 3px 9px; font-size: 12px; }
     .btn-ret { background: #fbd38d; color: #744210; padding: 3px 9px; font-size: 12px; }
-    input[type="text"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 14px; color: #3c344d; }
+    input[type="text"], input[type="password"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 14px; color: #3c344d; }
+    .auth-overlay { position: fixed; inset: 0; background: rgba(60, 52, 77, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .auth-box { width: 100%; max-width: 380px; background: #efeaf8; border-radius: 22px; padding: 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.3); text-align: center; }
+
     
     /* ここから m-2 */
     .select-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; margin-bottom: 10px; }
@@ -119,7 +122,7 @@
           </div>
         </div>
 
-                <!-- ここから m-4 -->
+        <!-- ここから m-4 -->
         <div class="chart-panel">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:11px; font-weight:bold; color:#7c7094;">▼ 選択部位確認</span>
@@ -174,7 +177,18 @@
         <tbody id="list-tbody"></tbody>
       </table>
     </div>
+    <div style="text-align:center; font-size:11px; color:#8c82a3; font-weight:bold; margin-top:6px;">Ver.1.0.1　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
   </div>
+
+  <div class="auth-overlay" id="clinic-auth-modal">
+    <div class="auth-box">
+      <h3 style="margin:0 0 8px; color:#553c9a;">🔒 クリニック専用認証</h3>
+      <p style="font-size:12px; color:#5a5070; margin:0 0 12px;">初回のみ医院パスコードを入力してください</p>
+      <input type="password" id="clinic-pass-input" placeholder="パスコードを入力" onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:12px; text-align:center;">
+      <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
+    </div>
+  </div>
+
 
   <!-- ここから m-5 -->
   <script>
@@ -183,14 +197,38 @@
     var records = [], sortMode = "kana", selScope = "", selArch = "", selPos = "";
     var chartLookupTimer = null;
 
+    function getClinicPass() {
+      return localStorage.getItem("fdc_clinic_pass") || "";
+    }
+    function saveClinicPass() {
+      var v = document.getElementById("clinic-pass-input").value.trim();
+      if (!v) return;
+      localStorage.setItem("fdc_clinic_pass", v);
+      document.getElementById("clinic-auth-modal").style.display = "none";
+      loadAll();
+    }
+    function checkClinicAuth() {
+      if (!getClinicPass()) {
+        document.getElementById("clinic-auth-modal").style.display = "flex";
+        return false;
+      }
+      return true;
+    }
+
     (function(){
       var d = new Date();
       document.getElementById("p-date").value = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+      checkClinicAuth();
     })();
 
     function api(path, opt) {
       opt = opt || {};
-      var h = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+      var h = {
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + SB_KEY,
+        "Content-Type": "application/json",
+        "x-clinic-pass": getClinicPass()
+      };
       if (opt.headers) { for (var k in opt.headers) h[k] = opt.headers[k]; }
       opt.headers = h;
       return fetch(SB_URL + path, opt);
@@ -226,6 +264,7 @@
         chartLookupTimer = setTimeout(function(){ lookupPatientByChart(v); }, 250);
       }
     }
+
 
         // ここから m-6
     function selectScope(sc) {
