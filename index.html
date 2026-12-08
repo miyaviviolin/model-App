@@ -177,7 +177,11 @@
         <tbody id="list-tbody"></tbody>
       </table>
     </div>
-    <div style="text-align:center; font-size:11px; color:#8c82a3; font-weight:bold; margin-top:6px;">Ver.1.0.1　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+      <div style="width:76px;"></div>
+      <div style="font-size:11px; color:#8c82a3; font-weight:bold;">Ver.1.0.2　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
+      <button type="button" class="btn" onclick="openClinicReauth()" style="padding:4px 9px; font-size:11px; color:#553c9a;">🔑 再認証</button>
+    </div>
   </div>
 
   <div class="auth-overlay" id="clinic-auth-modal">
@@ -206,6 +210,11 @@
       localStorage.setItem("fdc_clinic_pass", v);
       document.getElementById("clinic-auth-modal").style.display = "none";
       loadAll();
+    }
+    function openClinicReauth() {
+      document.getElementById("clinic-pass-input").value = "";
+      document.getElementById("clinic-auth-modal").style.display = "flex";
+      setTimeout(function(){ document.getElementById("clinic-pass-input").focus(); }, 50);
     }
     function checkClinicAuth() {
       if (!getClinicPass()) {
@@ -264,6 +273,7 @@
         chartLookupTimer = setTimeout(function(){ lookupPatientByChart(v); }, 250);
       }
     }
+
 
 
         // ここから m-6
