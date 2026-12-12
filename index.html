@@ -6,19 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>対合歯模型リスト</title>
   <link rel="apple-touch-icon" id="app-icon">
+  <link rel="icon" type="image/png" id="tab-icon">
   <script>
-    setTimeout(function(){
+    (function(){
       var c = document.createElement("canvas"); c.width = c.height = 512;
       var x = c.getContext("2d");
       var g = x.createLinearGradient(0, 0, 512, 512);
       g.addColorStop(0, "#a18cd1"); g.addColorStop(1, "#6b46c1");
       x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-      x.fillStyle = "#ffffff"; x.font = "900 185px sans-serif";
+      x.fillStyle = "#ffffff"; x.font = "900 210px sans-serif";
       x.textAlign = "center"; x.textBaseline = "middle";
-      x.shadowColor = "rgba(50,10,110,0.35)"; x.shadowBlur = 18; x.shadowOffsetY = 8;
+      x.shadowColor = "rgba(50,10,110,0.4)"; x.shadowBlur = 16; x.shadowOffsetY = 6;
       x.fillText("291", 256, 268);
-      document.getElementById("app-icon").href = c.toDataURL("image/png");
-    }, 500);
+      var url = c.toDataURL("image/png");
+      document.getElementById("app-icon").href = url;
+      document.getElementById("tab-icon").href = url;
+    })();
   </script>
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
@@ -37,6 +40,8 @@
     input[type="text"], input[type="password"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #efeaf8; box-shadow: inset 3px 3px 6px #d2cbe0, inset -3px -3px 6px #ffffff; font-size: 14px; color: #3c344d; }
     .auth-overlay { position: fixed; inset: 0; background: rgba(60, 52, 77, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
     .auth-box { width: 100%; max-width: 380px; background: #efeaf8; border-radius: 22px; padding: 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.3); text-align: center; }
+
+
 
     
     /* ここから m-2 */
@@ -179,7 +184,7 @@
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
       <div style="width:76px;"></div>
-      <div style="font-size:11px; color:#8c82a3; font-weight:bold;">Ver.1.0.2　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
+      <div style="font-size:11px; color:#8c82a3; font-weight:bold;">Ver.1.1.2　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
       <button type="button" class="btn" onclick="openClinicReauth()" style="padding:4px 9px; font-size:11px; color:#553c9a;">🔑 再認証</button>
     </div>
   </div>
@@ -192,6 +197,9 @@
       <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
     </div>
   </div>
+
+
+
 
 
   <!-- ここから m-5 -->
