@@ -157,10 +157,10 @@
 
       <div style="display:flex; gap:10px;">
         <button type="button" class="btn" onclick="resetSelection()" style="flex:1;">選択リセット</button>
-        <button type="button" class="btn btn-primary" id="save-btn" disabled style="flex:2; font-size:15px;">＋ リストに登録する</button>
+        <button type="button" class="btn btn-primary" id="save-btn" disabled
+          style="flex:2; font-size:15px;">＋ リストに登録する</button>
       </div>
     </div>
-
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-active" id="sort-kana" onclick="setSort('kana')">五十音順</button>
@@ -168,7 +168,8 @@
         <button type="button" class="btn" id="sort-date-asc" onclick="setSort('date_asc')">保存日（古い順）</button>
         <button type="button" class="btn" id="sort-date-desc" onclick="setSort('date_desc')">保存日（新しい順）</button>
       </div>
-      <input type="text" id="search-box" placeholder="🔍 氏名・ID検索..." oninput="renderList()" style="width:210px; padding:8px 12px; font-size:13px;">
+      <input type="text" id="search-box" placeholder="🔍 氏名・ID検索..." oninput="renderList()"
+        style="width:210px; padding:8px 12px; font-size:13px;">
     </div>
 
     <div id="status" style="color:#c53030; font-size:12px; font-weight:bold; text-align:center;"></div>
@@ -189,8 +190,11 @@
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
       <div style="width:76px;"></div>
-      <div style="font-size:11px; color:#7c7591; font-weight:bold;">Ver.1.2.2　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
-      <button type="button" class="btn" onclick="openClinicReauth()" style="padding:4px 9px; font-size:11px; color:#4c3d75;">🔑 再認証</button>
+      <div style="font-size:11px; color:#7c7591; font-weight:bold;">
+        Ver.1.2.3　© 2026 Fukui Dental Clinic. All Rights Reserved.
+      </div>
+      <button type="button" class="btn" onclick="openClinicReauth()"
+        style="padding:4px 9px; font-size:11px; color:#4c3d75;">🔑 再認証</button>
     </div>
   </div>
 
@@ -198,8 +202,10 @@
     <div class="auth-box">
       <h3 style="margin:0 0 8px; color:#4c3d75;">🔒 クリニック専用認証</h3>
       <p style="font-size:12px; color:#564f6b; margin:0 0 12px;">初回のみ医院パスコードを入力してください</p>
-      <input type="password" id="clinic-pass-input" placeholder="パスコードを入力" onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:12px; text-align:center;">
-      <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
+      <input type="password" id="clinic-pass-input" placeholder="パスコードを入力"
+        onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:12px; text-align:center;">
+      <button type="button" class="btn btn-primary" onclick="saveClinicPass()"
+        style="width:100%; padding:11px;">認証して開く</button>
     </div>
   </div>
 
@@ -348,7 +354,9 @@
       checkReady();
     }
 
-        // ここから m-7
+
+
+            // ここから m-7
     function setSort(mode) {
       sortMode = mode;
       document.getElementById("sort-kana").classList.toggle("btn-active", mode === "kana");
@@ -360,7 +368,7 @@
 
     function renderList() {
       var q = document.getElementById("search-box").value.trim();
-      var list = records.filter(function(r){
+      var list = records.filter(function(r) {
         if (!q) return true;
         return r.patient_name.indexOf(q) !== -1 || (r.chart_no && r.chart_no.indexOf(q) !== -1);
       });
@@ -372,7 +380,8 @@
       });
       var tbody = document.getElementById("list-tbody");
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="border-radius:10px; color:#7c7094; padding:18px;">該当する対合歯模型はありません</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="border-radius:10px; color:#7c7094; padding:18px;">' +
+          '該当する対合歯模型はありません</td></tr>';
         return;
       }
       tbody.innerHTML = list.map(function(r) {
@@ -384,31 +393,52 @@
         var stampHtml = r.is_out ? '<span class="out-stamp">持ち出し中</span>' : '';
         return '<tr' + outCls + '>' +
           '<td class="out-dim" style="color:#553c9a;">' + (r.chart_no || '-') + '</td>' +
-          '<td class="name-bridge" style="text-align:left; padding-left:12px;"><span class="out-dim">' + r.patient_name.replace(/</g,"&lt;") + '</span>' + stampHtml + '</td>' +
+          '<td class="name-bridge" style="text-align:left; padding-left:12px;">' +
+            '<span class="out-dim">' + r.patient_name.replace(/</g, "&lt;") + '</span>' + stampHtml + '</td>' +
           '<td class="out-dim">' + r.saved_date.replace(/-/g, "/") + '</td>' +
           '<td><span class="part-badge ' + pCls + '">' + r.part_label + '</span></td>' +
-          '<td style="white-space:nowrap;">' + toggleBtn + ' <button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
+          '<td style="white-space:nowrap;">' + toggleBtn +
+            ' <button type="button" class="btn btn-del" onclick="delModel(' + r.id + ')">廃棄</button></td>' +
         '</tr>';
       }).join("");
     }
+    var isLoadingAll = false;
 
     async function loadAll() {
+      if (!getClinicPass()) return;
+      if (isLoadingAll) return;
+      isLoadingAll = true;
       try {
-        var res = await api("/models?select=*");
+        var cols = "id,patient_name,chart_no,saved_date,part_label,is_out";
+        var res = await api("/models?select=" + cols + "&order=id.desc");
         if (!res.ok) throw new Error(await res.text());
         records = await res.json();
         renderList();
         document.getElementById("status").innerText = "";
-      } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
+      } catch (e) {
+        document.getElementById("status").innerText = "エラー: " + e.message;
+      } finally {
+        isLoadingAll = false;
+      }
     }
-    loadAll(); setInterval(loadAll, 5000);
-
+    loadAll();
+    setInterval(function() {
+      if (document.hidden) return;
+      loadAll();
+    }, 15000);
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) loadAll();
+    });
     document.getElementById("save-btn").onclick = async function() {
       var name = document.getElementById("p-name").value.trim();
       var chartNo = document.getElementById("p-chart").value.trim();
       var dt = document.getElementById("p-date").value;
       var info = getSelectionInfo();
-      var res = await api("/models", { method: "POST", body: JSON.stringify({ patient_name: name, chart_no: chartNo, saved_date: dt, part_label: info.label, raw_parts: info.keys.join(",") }) });
+      var payload = {
+        patient_name: name, chart_no: chartNo, saved_date: dt,
+        part_label: info.label, raw_parts: info.keys.join(",")
+      };
+      var res = await api("/models", { method: "POST", body: JSON.stringify(payload) });
       if (!res.ok) return alert("登録エラー: " + await res.text());
       document.getElementById("p-name").value = "";
       document.getElementById("p-chart").value = "";
@@ -416,8 +446,20 @@
       await loadAll();
     };
 
-    async function toggleOut(id, nextState) { await api("/models?id=eq." + id, { method: "PATCH", body: JSON.stringify({ is_out: nextState }) }); await loadAll(); }
-    async function delModel(id) { if (confirm("この対合歯模型を廃棄（リストから削除）しますか？")) { await api("/models?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
+    async function toggleOut(id, nextState) {
+      await api("/models?id=eq." + id, {
+        method: "PATCH",
+        body: JSON.stringify({ is_out: nextState })
+      });
+      await loadAll();
+    }
+    async function delModel(id) {
+      if (confirm("この対合歯模型を廃棄（リストから削除）しますか？")) {
+        await api("/models?id=eq." + id, { method: "DELETE" });
+        await loadAll();
+      }
+    }
   </script>
 </body>
 </html>
+
