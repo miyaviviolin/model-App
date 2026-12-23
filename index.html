@@ -3,12 +3,14 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0,
+             maximum-scale=1.0, user-scalable=no">
   <title>対合歯模型リスト</title>
   <link rel="apple-touch-icon" id="app-icon">
   <link rel="icon" type="image/png" id="tab-icon">
   <script>
-    (function(){
+    (function() {
       var c = document.createElement("canvas"); c.width = c.height = 512;
       var x = c.getContext("2d");
       var g = x.createLinearGradient(0, 0, 512, 512);
@@ -16,7 +18,8 @@
       x.fillStyle = g; x.fillRect(0, 0, 512, 512);
       x.fillStyle = "#ffffff"; x.font = "900 210px sans-serif";
       x.textAlign = "center"; x.textBaseline = "middle";
-      x.shadowColor = "rgba(40,20,80,0.35)"; x.shadowBlur = 12; x.shadowOffsetY = 4;
+      x.shadowColor = "rgba(40,20,80,0.35)";
+      x.shadowBlur = 12; x.shadowOffsetY = 4;
       x.fillText("291", 256, 268);
       var url = c.toDataURL("image/png");
       document.getElementById("app-icon").href = url;
@@ -25,21 +28,97 @@
   </script>
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
-    body { margin: 0; padding: 12px; background: #e6e4ee; color: #363245; display: flex; justify-content: center; height: 100vh; overflow: hidden; touch-action: manipulation; }
-    .box { width: 100%; max-width: 980px; height: calc(100vh - 24px); display: flex; flex-direction: column; background: linear-gradient(180deg, #f3f2f8 0%, #eae8f2 100%); border: 1px solid #c6c2d6; border-radius: 8px; padding: 16px 20px; box-shadow: 0 4px 14px rgba(54, 50, 69, 0.12); }
-    h1 { text-align: center; font-size: 19px; color: #4c3d75; letter-spacing: 1px; margin: 0 0 10px; }
-    .card { background: linear-gradient(180deg, #f7f6fb 0%, #eeecf5 100%); border: 1px solid #cbc7da; border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.85); }
-    .btn { background: linear-gradient(180deg, #f8f7fc 0%, #e7e4f0 100%); border: 1px solid #beb9cf; border-radius: 5px; padding: 9px 12px; font-weight: bold; color: #3b364c; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 2px rgba(54,50,69,0.08); font-size: 13px; }
-    .btn:active { background: #dfDCEb; box-shadow: inset 0 1px 3px rgba(54,50,69,0.18); }
-    .btn-primary { background: linear-gradient(180deg, #8372b0 0%, #6d5c9c 100%); border-color: #5b4b87; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,0.2); transition: opacity 0.2s; }
-    .btn-primary:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
-    .btn-active { background: linear-gradient(180deg, #7665a3 0%, #61518c 100%); border-color: #504178; color: #fff; box-shadow: inset 0 1px 3px rgba(0,0,0,0.22); }
-    .btn-del { background: linear-gradient(180deg, #f6dada 0%, #eac3c3 100%); border-color: #cfa0a0; color: #5c2b2b; padding: 3px 9px; font-size: 12px; }
-    .btn-out { background: linear-gradient(180deg, #eef0f4 0%, #dde1e8 100%); border-color: #bcc2ce; color: #3c4252; padding: 3px 9px; font-size: 12px; }
-    .btn-ret { background: linear-gradient(180deg, #f7ebd2 0%, #ebd9b5 100%); border-color: #cbb589; color: #61481c; padding: 3px 9px; font-size: 12px; }
-    input[type="text"], input[type="password"], input[type="date"] { width: 100%; padding: 9px 11px; border: 1px solid #beb9cf; border-radius: 5px; background: #fbfafd; box-shadow: inset 0 1px 3px rgba(54,50,69,0.1); font-size: 14px; color: #363245; }
-    .auth-overlay { position: fixed; inset: 0; background: rgba(45, 42, 58, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-    .auth-box { width: 100%; max-width: 380px; background: linear-gradient(180deg, #f6f5fa 0%, #eae8f2 100%); border: 1px solid #beb9cf; border-radius: 8px; padding: 22px; box-shadow: 0 12px 28px rgba(0,0,0,0.28); text-align: center; }
+    body {
+      margin: 0; padding: 12px; background: #e6e4ee; color: #363245;
+      display: flex; justify-content: center; height: 100vh;
+      overflow: hidden; touch-action: manipulation;
+    }
+    .box {
+      width: 100%; max-width: 980px; height: calc(100vh - 24px);
+      display: flex; flex-direction: column;
+      background: linear-gradient(180deg, #f3f2f8 0%, #eae8f2 100%);
+      border: 1px solid #c6c2d6; border-radius: 8px; padding: 16px 20px;
+      box-shadow: 0 4px 14px rgba(54, 50, 69, 0.12);
+    }
+    h1 {
+      text-align: center; font-size: 19px; color: #4c3d75;
+      letter-spacing: 1px; margin: 0 0 10px;
+    }
+    .card {
+      background: linear-gradient(180deg, #f7f6fb 0%, #eeecf5 100%);
+      border: 1px solid #cbc7da; border-radius: 6px; padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+    }
+    .btn {
+      background: linear-gradient(180deg, #f8f7fc 0%, #e7e4f0 100%);
+      border: 1px solid #beb9cf; border-radius: 5px; padding: 9px 12px;
+      font-weight: bold; color: #3b364c; cursor: pointer; font-size: 13px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8),
+        0 1px 2px rgba(54,50,69,0.08);
+    }
+    .btn:active {
+      background: #dfdceb;
+      box-shadow: inset 0 1px 3px rgba(54,50,69,0.18);
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #8372b0 0%, #6d5c9c 100%);
+      border-color: #5b4b87; color: #fff;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.2); transition: opacity 0.2s;
+    }
+    .btn-primary:disabled {
+      opacity: 0.38; cursor: not-allowed; box-shadow: none;
+    }
+    .btn-active {
+      background: linear-gradient(180deg, #7665a3 0%, #61518c 100%);
+      border-color: #504178; color: #fff;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.22);
+    }
+    .btn-del {
+      background: linear-gradient(180deg, #f6dada 0%, #eac3c3 100%);
+      border-color: #cfa0a0; color: #5c2b2b;
+      padding: 3px 9px; font-size: 12px;
+    }
+    .btn-out {
+      background: linear-gradient(180deg, #eef0f4 0%, #dde1e8 100%);
+      border-color: #bcc2ce; color: #3c4252;
+      padding: 3px 9px; font-size: 12px;
+    }
+    .btn-ret {
+      background: linear-gradient(180deg, #f7ebd2 0%, #ebd9b5 100%);
+      border-color: #cbb589; color: #61481c;
+      padding: 3px 9px; font-size: 12px;
+    }
+    .btn-top-refresh {
+      padding: 7px 13px !important; font-size: 13.5px !important;
+      border-radius: 7px !important; font-weight: 900 !important;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%) !important;
+      color: #1e40af !important; border: 2px solid #3b82f6 !important;
+      border-bottom: 4px solid #1d4ed8 !important;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25),
+        inset 0 1px 0 #ffffff !important;
+      transform: translateY(-1px); white-space: nowrap;
+    }
+    .btn-top-refresh:active {
+      transform: translateY(2px); border-bottom-width: 2px !important;
+    }
+    input[type="text"], input[type="password"], input[type="date"] {
+      width: 100%; padding: 9px 11px; border: 1px solid #beb9cf;
+      border-radius: 5px; background: #fbfafd;
+      box-shadow: inset 0 1px 3px rgba(54,50,69,0.1);
+      font-size: 14px; color: #363245;
+    }
+    .auth-overlay {
+      position: fixed; inset: 0; background: rgba(45, 42, 58, 0.72);
+      backdrop-filter: blur(4px); display: none; align-items: center;
+      justify-content: center; padding: 16px; z-index: 9999;
+    }
+    .auth-box {
+      width: 100%; max-width: 380px;
+      background: linear-gradient(180deg, #f6f5fa 0%, #eae8f2 100%);
+      border: 1px solid #beb9cf; border-radius: 8px; padding: 22px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28); text-align: center;
+    }
 
     
 
@@ -132,7 +211,7 @@
 
 
 
-                <!-- ここから m-4 -->
+        <!-- ここから m-4 -->
         <div class="chart-panel">
           <div style="display:flex; justify-content:space-between;
                       align-items:center;">
@@ -197,9 +276,14 @@
         <button type="button" class="btn" id="sort-date-desc"
           onclick="setSort('date_desc')">保存日（新しい順）</button>
       </div>
-      <input type="text" id="search-box" placeholder="🔍 氏名・ID検索..."
-        oninput="renderList()"
-        style="width:210px; padding:8px 12px; font-size:13px;">
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="text" id="search-box" placeholder="🔍 氏名・ID検索..."
+          oninput="renderList()"
+          style="width:190px; padding:8px 12px; font-size:13px;">
+        <button type="button" class="btn btn-top-refresh"
+          id="manual-refresh-btn"
+          onclick="manualRefreshModelList()">🔄 更新</button>
+      </div>
     </div>
 
     <div id="status"
@@ -226,7 +310,7 @@
                 align-items:center; margin-top:6px;">
       <div style="width:76px;"></div>
       <div style="font-size:11px; color:#7c7591; font-weight:bold;">
-        Ver.1.3.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.4.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" onclick="openClinicReauth()"
         style="padding:4px 9px; font-size:11px; color:#4c3d75;">
@@ -472,98 +556,87 @@
       }).join("");
     }
     var isLoadingAll = false;
-    var masterLoaded = false;
     var lastPollSnapshot = "";
-    var holidays = {}, customClosed = {};
+    var lastSyncedAt = 0;
+    var ACTION_SYNC_INTERVAL_MS = 20000;
 
-    (function loadHolidaysCached() {
-      var cacheKey = "fdc_holidays_cache_v1";
-      var tsKey = "fdc_holidays_ts_v1";
-      var now = Date.now();
-      var savedTs = Number(localStorage.getItem(tsKey) || 0);
-      var savedJson = localStorage.getItem(cacheKey);
-      if (savedJson && (now - savedTs) < 30 * 86400000) {
-        try {
-          holidays = JSON.parse(savedJson);
-          return;
-        } catch (e) {}
+    function setStatusMsg(msg, colorCode) {
+      var el = document.getElementById("status");
+      if (el) {
+        el.style.color = colorCode || "#c53030";
+        el.innerText = msg || "";
       }
-      fetch("https://" + "holidays-jp.github.io" + "/api/v1/date.json")
-        .then(function(r) { return r.json(); })
-        .then(function(d) {
-          holidays = d;
-          localStorage.setItem(cacheKey, JSON.stringify(d));
-          localStorage.setItem(tsKey, String(Date.now()));
-        }).catch(function() {});
-    })();
+    }
 
     function isAnyModalOpenForPoll() {
       var el = document.getElementById("clinic-auth-modal");
       return Boolean(el && el.style.display === "flex");
     }
-
-    function isClinicActiveHours() {
-      var now = new Date();
-      var mins = now.getHours() * 60 + now.getMinutes();
-      return mins >= (7 * 60 + 30) && mins <= (20 * 60);
-    }
-
-    function isTodayClosedForPoll() {
-      var now = new Date();
-      var ds = now.getFullYear() + "-" +
-        String(now.getMonth() + 1).padStart(2, "0") + "-" +
-        String(now.getDate()).padStart(2, "0");
-      if (customClosed.hasOwnProperty(ds)) {
-        return Boolean(Reflect.get(customClosed, ds));
+    async function syncBeforeAction() {
+      if ((Date.now() - lastSyncedAt) >= ACTION_SYNC_INTERVAL_MS) {
+        lastPollSnapshot = "";
+        await loadAll(false);
       }
-      var dow = now.getDay();
-      return dow === 0 || dow === 3 || Boolean(Reflect.get(holidays, ds));
     }
-    async function loadAll(forceMaster) {
+
+    async function manualRefreshModelList() {
+      var btn = document.getElementById("manual-refresh-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = "🔄 更新中...";
+      }
+      try {
+        lastPollSnapshot = "";
+        await loadAll(true);
+        var stEl = document.getElementById("status");
+        if (stEl && !stEl.innerText) {
+          setStatusMsg("✔ 最新の対合歯模型リストに更新しました", "#1e40af");
+          setTimeout(function() {
+            var curEl = document.getElementById("status");
+            if (curEl && curEl.innerText === "✔ 最新の対合歯模型リストに更新しました") {
+              setStatusMsg("", "#c53030");
+            }
+          }, 2500);
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "🔄 更新";
+        }
+      }
+    }
+
+    async function loadAll(forceRefresh) {
       if (!getClinicPass()) return;
       if (isLoadingAll) return;
       isLoadingAll = true;
       try {
-        if (!masterLoaded || forceMaster) {
-          var rCd = await api("/closed_days?select=date,is_closed");
-          customClosed = {};
-          if (rCd.ok) {
-            (await rCd.json()).forEach(function(x) {
-              Reflect.set(customClosed, x.date, x.is_closed);
-            });
-          }
-          masterLoaded = true;
-        }
         var cols = "id,patient_name,chart_no,saved_date,part_label,is_out";
         var res = await api("/models?select=" + cols + "&order=id.desc");
         if (!res.ok) throw new Error(await res.text());
         var nextRecords = await res.json();
 
         var snap = JSON.stringify(nextRecords);
-        if (!forceMaster && snap === lastPollSnapshot) {
-          document.getElementById("status").innerText = "";
+        lastSyncedAt = Date.now();
+        if (!forceRefresh && snap === lastPollSnapshot) {
+          setStatusMsg("", "#c53030");
           return;
         }
         lastPollSnapshot = snap;
         records = nextRecords;
         renderList();
-        document.getElementById("status").innerText = "";
+        setStatusMsg("", "#c53030");
       } catch (e) {
-        document.getElementById("status").innerText = "エラー: " + e.message;
+        setStatusMsg("エラー: " + e.message, "#c53030");
       } finally {
         isLoadingAll = false;
       }
     }
     loadAll(true);
-    setInterval(function() {
-      if (document.hidden) return;
-      if (isAnyModalOpenForPoll()) return;
-      if (!isClinicActiveHours()) return;
-      if (isTodayClosedForPoll()) return;
-      loadAll(false);
-    }, 45000);
     document.addEventListener("visibilitychange", function() {
-      if (!document.hidden && !isAnyModalOpenForPoll()) loadAll(true);
+      if (!document.hidden && !isAnyModalOpenForPoll()) {
+        syncBeforeAction();
+      }
     });
     document.getElementById("save-btn").onclick = async function() {
       var name = document.getElementById("p-name").value.trim();
@@ -601,6 +674,4 @@
   </script>
 </body>
 </html>
-
-
 
